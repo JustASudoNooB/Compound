@@ -47,7 +47,7 @@ async function boot(storageSeed) {
   const tab = async name => { q('[data-tab="' + name + '"]').click(); await wait(20); };
 
   console.log('--- shell');
-  check('eight tabs', qa('.tab').map(t => t.dataset.tab).join(',') === 'today,calendar,learn,goals,board,growth,log,history', qa('.tab').map(t => t.dataset.tab).join(','));
+  check('nine tabs', qa('.tab').map(t => t.dataset.tab).join(',') === 'today,habits,calendar,learn,goals,board,growth,log,history', qa('.tab').map(t => t.dataset.tab).join(','));
   check('level badge shows level 1', /Level 1/.test(q('#levelBadge').textContent), q('#levelBadge').textContent);
   check('voice settings button present', !!q('#voiceBtn'));
   check('start my day button on blank page', !!q('[data-action="start-day"]'));

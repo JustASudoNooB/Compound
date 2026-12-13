@@ -27,5 +27,6 @@ jobs:
       - run: python tests/smoke_browser.py
       - run: python tests/features_browser.py
       - run: python tests/looks_browser.py
+      - run: python tests/habits_browser.py
       - run: python tests/photos_browser.py
       - run: python tests/update_browser.py

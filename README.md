@@ -23,6 +23,7 @@
 | Tab | What you do there |
 |---|---|
 | **Today** | Write the day's tasks, tick them off for XP, close out the day. Give a task a start time and length to see your schedule, with a warning when the day is overbooked or blocks overlap. Rate mood and energy, run a focus timer on a task, add photos, apply a saved day template. |
+| **Habits** | Daily habits as big tiles you tap, a month board like a habit spreadsheet (tap any square to fix a past day), and a card per habit with streak, best run, 30-day rate and a 28-day strip. Each tick is +5 xp, a perfect day +25, a week at 80% or better +100, and every 7 ticks levels a habit up. Streaks of 7, 21, 30, 66, 100 and 365 days get a celebration, and a streak of 3+ glows red after 6 PM if today is not ticked. Today shows a one-tap strip of the same habits. |
 | **Calendar** | Month view with recurring chores, where each day turns green (85%+), yellow (50 to 85%) or red (under 50%); ✎ marks logged days and ◉ days with photos. **Year** view of the last 12 months, a **Week** review (what slipped, stats, three priorities for next week), and a **Recap** of each month with its photos. Each chore shows its streak, best streak and a 20-week heatmap. |
 | **Learn** | Level-by-level plans for Japanese, ML / Python, quant finance and fitness, or any skill you plan with AI. One practice a day per skill, plus spaced reviews. A CFA Level I pack: the 10 topics with 2027 exam weights, a reading plan back from your exam date, question logging with accuracy per topic, and formulas in spaced review. |
 | **Goals** | Long and short-term goals on a departures board, with steps and an on-time or delayed status. |
@@ -93,6 +94,7 @@ pip install playwright pillow && python -m playwright install chromium
 python tests/smoke_browser.py     # every tab and main action, phone size
 python tests/features_browser.py  # v7 features
 python tests/photos_browser.py    # photos and two-device photo sync
+python tests/habits_browser.py    # habits: ticking, xp, streaks, board, sync merge
 ```
 
 The tests run the app in jsdom. `tests/upgrade.test.js` loads ledgers saved by older versions (v5 and v6.1) into the current build and fails if any saved key or value is lost, if the pre-update backup is not an exact copy, or if a restore does not bring the data back. GitHub Actions runs these tests on every push.
