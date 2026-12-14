@@ -98,7 +98,7 @@ try:
         print('--- a different look per page')
         pg.evaluate("document.querySelector('#looksBtn').click()"); pg.wait_for_timeout(150)
         pg.click('[data-lk-mode="pages"]'); pg.wait_for_timeout(150)
-        check('page chooser appears', pg.locator('[data-page-sel]').count() == 9)
+        check('page chooser appears', pg.locator('[data-page-sel]').count() == 10)
         pg.click('[data-page-sel="calendar"]'); pg.wait_for_timeout(100); pg.click('[data-theme-pick="nifty"]'); pg.wait_for_timeout(150)
         pg.click('[data-page-sel="growth"]'); pg.wait_for_timeout(100); pg.click('[data-theme-pick="zen"]'); pg.wait_for_timeout(150)
         check('Today keeps the main look', pg.evaluate("document.documentElement.getAttribute('data-theme')") == 'terminal')
