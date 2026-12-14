@@ -223,6 +223,56 @@ const LOOSE = new Set(['compound:meta:app', 'compound:meta:brain']);
     J({ on: true, importedAt: '2026-12-14T00:00:00Z', log: { '2026-12-17': { qs: 30, at: '2026-12-17T21:00:00Z' }, '2026-12-19': { qs: 15, at: '2026-12-19T10:00:00Z' } }, bosses: { '2026-12-20': { moved: true } }, added: {} }), 2, 1));
   check('sync merge keeps every logged day and the newest edit of each', merged.log['2026-12-17'].qs === 30 && merged.log['2026-12-18'].qs === 5 && merged.log['2026-12-19'].qs === 15 && merged.bosses['2026-12-20'].moved === true);
 
+  console.log('--- logging a Prep day, the sheet sync and reminders');
+  idb = new IDBFactory();
+  const shifted = JSON.parse(planText);
+  const shiftBy = Math.round((Date.parse(rel(-3) + 'T12:00:00Z') - Date.parse(shifted.days[0].date + 'T12:00:00Z')) / 86400000);
+  const sh = ds => { const x = new Date(ds + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + shiftBy); return x.toISOString().slice(0, 10); };
+  shifted.days.forEach(r => { r.date = sh(r.date); });
+  const seedP = v61Seed();
+  seedP['compound:meta:cfa'] = J({ on: true, examDate: '2027-05-15', topics: {} });
+  seedP['compound:meta:prep'] = J({ on: true, plan: shifted, planId: 'test', importedAt: rel(-3) + 'T08:00:00Z', startedOn: rel(-3), log: { [rel(-3)]: { cfaH: 5, qs: 30, correct: 24, readings: [], errLog: true, mlMin: 60, mlItem: true, at: rel(-3) + 'T21:00:00Z' } }, bosses: {}, added: {}, sheet: { url: '', secret: '' }, sheetSent: {} });
+  const posts = [];
+  const fetchSheet = (url, opts) => { if (/script\.google\.com/.test(String(url))) { posts.push(JSON.parse(opts.body)); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true }) }); } return Promise.reject(new Error('offline')); };
+  dom = await boot(seedP, false, fetchSheet); w = dom.window; d = w.document;
+  const dayT = JSON.parse(w.localStorage.getItem('compound:day:' + T));
+  check('today gets the prep CFA item', dayT.tasks.some(x => x.id === 'prep-cfa-' + T && x.src === 'prep') && dayT.tasks.some(x => x.id === 't1'));
+  check('Today shows the prep strip', !!d.querySelector('.prep-strip'));
+  const lvl0 = d.querySelector('#levelBadge').textContent;
+  d.querySelector('.prep-strip [data-prep-log]').click(); await wait(30);
+  check('log form opens', !!d.getElementById('plSave'));
+  d.getElementById('plH').value = '4'; d.getElementById('plQ').value = '20'; d.getElementById('plC').value = '15'; d.getElementById('plErr').checked = true;
+  if (d.getElementById('plMl')) d.getElementById('plMl').value = '60';
+  d.getElementById('plSave').click(); await wait(60);
+  const pr2 = JSON.parse(w.localStorage.getItem('compound:meta:prep'));
+  check('the log is saved for today', pr2.log[T] && pr2.log[T].qs === 20 && pr2.log[T].correct === 15 && pr2.log[rel(-3)].qs === 30);
+  const topic = (shifted.days.find(r => r.date === T).topic_ids || [])[0];
+  const cf = JSON.parse(w.localStorage.getItem('compound:meta:cfa'));
+  check('questions also count in the CFA pack', !topic || (cf.topics[topic] && cf.topics[topic].qs.some(q => q.src === 'prep' && q.date === T && q.n === 20)), topic);
+  d.querySelector('.prep-strip [data-prep-log]').click(); await wait(30);
+  d.getElementById('plQ').value = '25'; d.getElementById('plC').value = '20'; d.getElementById('plSave').click(); await wait(60);
+  const cf2 = JSON.parse(w.localStorage.getItem('compound:meta:cfa'));
+  check('editing the day replaces its CFA pack entry', !topic || cf2.topics[topic].qs.filter(q => q.src === 'prep' && q.date === T).length === 1);
+  check('prep XP adds to the level', d.querySelector('#levelBadge').textContent !== lvl0, lvl0 + ' -> ' + d.querySelector('#levelBadge').textContent);
+  d.querySelector('[data-tab="prep"]').click(); await wait(30);
+  check('Prep tab shows the day and the race', !!d.querySelector('.prep-card.quest') && !!d.querySelector('.prep-race'));
+  d.querySelector('[data-prep-sheet]').click(); await wait(30);
+  check('sheet setup shows the script with a private key', /var SECRET = '[a-z0-9]{12,}'/i.test(d.getElementById('psScript').value) && /Compound Prep Log/.test(d.querySelector('.modal').textContent));
+  d.getElementById('psUrl').value = 'https://example.com/x'; d.getElementById('psSave').click(); await wait(30);
+  check('a URL that is not Apps Script is refused', posts.length === 0 && !JSON.parse(w.localStorage.getItem('compound:meta:prep')).sheet.url);
+  d.getElementById('psUrl').value = 'https://script.google.com/macros/s/TEST/exec'; d.getElementById('psSave').click(); await wait(150);
+  check('send all posts every logged day with the key', posts.length === 1 && posts[0].rows.length >= 4 && posts[0].secret === JSON.parse(w.localStorage.getItem('compound:meta:prep')).sheet.secret && posts[0].rows.some(r => r.date === T && r.questions === 25 && r.minimum_met === true));
+  d.getElementById('modalRoot').innerHTML = '';
+  d.querySelector('[data-tab="today"]').click(); await wait(30);
+  const remBtn = d.querySelector('[data-act="reminders"]'); if (remBtn) { remBtn.click(); await wait(30); }
+  check('reminders offer a prep switch', !remBtn || !!d.getElementById('remPrep'));
+  if (d.getElementById('remPrep')) {
+    d.getElementById('remPrep').checked = false; d.getElementById('remSaveBtn').click(); await wait(30);
+    const rc = JSON.parse(w.localStorage.getItem('compound-reminders'));
+    check('reminders keep a prep switch', rc.prep === false);
+  }
+  check('no runtime errors with Prep in use', w.errors.length === 0, w.errors.join('|'));
+
   console.log(failures ? failures + ' FAILURES' : 'ALL PASSED');
   process.exit(failures ? 1 : 0);
 })();
