@@ -19,13 +19,13 @@ function rel(n) { const d = new Date(); d.setHours(12); d.setDate(d.getDate() + 
 const T = rel(0);
 
 let idb = new IDBFactory();
-async function boot(seed, keepStorage) {
+async function boot(seed, keepStorage, fetchImpl) {
   const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://example.org/Compound/',
     beforeParse(win) {
       if (seed) Object.keys(seed).forEach(k => win.localStorage.setItem(k, seed[k]));
       win.indexedDB = idb;
       win.Audio = function () { return { play: () => Promise.resolve(), pause() {}, addEventListener() {} }; };
-      win.fetch = () => Promise.reject(new Error('offline'));
+      win.fetch = fetchImpl || (() => Promise.reject(new Error('offline')));
       win.HTMLElement.prototype.scrollIntoView = function () {};
     } });
   await wait(400);
@@ -96,9 +96,9 @@ const LOOSE = new Set(['compound:meta:app', 'compound:meta:brain']);
   check('every saved value is still present', changed.length === 0, changed.join(','));
   check('AI key untouched', after.compoundAI === seed.compoundAI);
   const ver = JSON.parse(after['compound:meta:version'] || 'null');
-  check('version stamp written', ver && ver.app === '7.6' && ver.data === 2, JSON.stringify(ver));
+  check('version stamp written', ver && ver.app === '7.7' && ver.data === 2, JSON.stringify(ver));
   let snaps = await snapshots(w);
-  const up = snaps.find(s => /before update to v7\.6/.test(s.reason));
+  const up = snaps.find(s => /before update to v7\.7/.test(s.reason));
   const seedNs = Object.fromEntries(Object.entries(seed).filter(([k]) => k.startsWith('compound:')));
   check('backup taken before the update', !!up);
   check('backup is an exact copy of the old ledger', up && deepEq(Object.keys(up.data).sort(), Object.keys(seedNs).sort()) && Object.keys(seedNs).every(k => up.data[k] === seedNs[k]));
@@ -188,6 +188,40 @@ const LOOSE = new Set(['compound:meta:app', 'compound:meta:brain']);
   check('import does not replace a day already recorded', sm.find(x => x.date === rel(-1)).planned === 5 && sm.length >= 20);
   snaps = await snapshots(w);
   check('import took a backup first', snaps.some(s => s.reason === 'before import' && s.data['compound:meta:goals'] === local['compound:meta:goals']));
+
+  console.log('--- upgrading a v7.6 ledger and starting the Prep plan');
+  idb = new IDBFactory();
+  const v76 = v61Seed();
+  v76['compound:meta:version'] = J({ app: '7.6', data: 2 });
+  v76['compound:meta:cfa'] = J({ on: true, examDate: '2027-05-15', topics: { quant: { status: 'reading', qs: [{ date: rel(-2), n: 20, c: 14 }] } } });
+  v76['compound:meta:habits'] = J({ list: [{ id: 'h1', name: 'Read', icon: '📖', days: [0,1,2,3,4,5,6], createdAt: rel(-10) }], log: { [rel(-1)]: { h1: 1 } }, perfect: {}, weekBonus: {}, milestones: {} });
+  const planText = fs.readFileSync(path.join(ROOT, 'plans', 'cfa-l1-may-2027.json'), 'utf8');
+  const fetchPlan = url => /cfa-l1-may-2027\.json/.test(String(url)) ? Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(planText)) }) : Promise.reject(new Error('offline'));
+  dom = await boot(v76, false, fetchPlan); w = dom.window; d = w.document;
+  let a76 = dump(w);
+  check('v7.6 keys all intact after the update', Object.keys(v76).filter(k => k !== 'compound:meta:version').every(k => k in a76 && contains(JSON.parse(v76[k]), JSON.parse(a76[k]), LOOSE.has(k))));
+  check('nothing is written for Prep until it is started', !('compound:meta:prep' in a76));
+  snaps = await snapshots(w);
+  check('v7.6 ledger backed up before the update', snaps.some(s => /before update to v7\.7/.test(s.reason) && s.data['compound:meta:habits'] === v76['compound:meta:habits']));
+  d.querySelector('[data-tab="prep"]').click(); await wait(30);
+  check('Prep tab offers the built-in plan', !!d.querySelector('[data-prep-load]'));
+  d.querySelector('[data-prep-load]').click(); await wait(200);
+  const pr = JSON.parse(w.localStorage.getItem('compound:meta:prep') || 'null');
+  check('starting the plan saves meta:prep', pr && pr.on === true && pr.plan && pr.plan.days.length === 149 && /^\d{4}-\d{2}-\d{2}$/.test(pr.startedOn || ''));
+  check('Prep tab shows the rank and the quest', /Rank/.test(d.querySelector('#viewRoot').textContent) && /Candidate/.test(d.querySelector('#viewRoot').textContent));
+  snaps = await snapshots(w);
+  check('a backup is taken before the plan starts', snaps.some(s => s.reason === 'before prep plan'));
+  a76 = dump(w);
+  check('starting Prep leaves every older key as it was', Object.keys(v76).filter(k => !LOOSE.has(k) && !/^compound:day:/.test(k) && k !== 'compound:meta:version' && k !== 'compound:stats:daily-summary').every(k => a76[k] === v76[k]));
+  dom = await boot(a76); w = dom.window; d = w.document;
+  d.querySelector('[data-tab="prep"]').click(); await wait(30);
+  check('Prep survives a relaunch with no errors', /Rank/.test(d.querySelector('#viewRoot').textContent) && w.errors.length === 0, w.errors.join('|'));
+  d.querySelector('[data-tab="today"]').click(); await wait(30);
+  check('Today still renders', !!d.querySelector('#viewRoot') && w.errors.length === 0, w.errors.join('|'));
+  const merged = JSON.parse(w.__compoundMerge('compound:meta:prep',
+    J({ on: true, importedAt: '2026-12-15T00:00:00Z', log: { '2026-12-17': { qs: 10, at: '2026-12-17T10:00:00Z' }, '2026-12-18': { qs: 5, at: '2026-12-18T10:00:00Z' } }, bosses: {}, added: { '2026-12-17': 1 } }),
+    J({ on: true, importedAt: '2026-12-14T00:00:00Z', log: { '2026-12-17': { qs: 30, at: '2026-12-17T21:00:00Z' }, '2026-12-19': { qs: 15, at: '2026-12-19T10:00:00Z' } }, bosses: { '2026-12-20': { moved: true } }, added: {} }), 2, 1));
+  check('sync merge keeps every logged day and the newest edit of each', merged.log['2026-12-17'].qs === 30 && merged.log['2026-12-18'].qs === 5 && merged.log['2026-12-19'].qs === 15 && merged.bosses['2026-12-20'].moved === true);
 
   console.log(failures ? failures + ' FAILURES' : 'ALL PASSED');
   process.exit(failures ? 1 : 0);

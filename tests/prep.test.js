@@ -1,0 +1,85 @@
+// Prep quest scoring: runs the engine straight out of index.html (no browser needed).
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const m = html.match(/\/\* PREP-ENGINE START \*\/([\s\S]*?)\/\* PREP-ENGINE END \*\//);
+let fails = 0;
+const check = (l, c, x) => { console.log((c ? 'PASS ' : 'FAIL ') + l + (x !== undefined ? '  [' + x + ']' : '')); if (!c) fails++; };
+check('engine found between markers', !!m);
+const E = new Function(m[1] + ';return PrepEngine;')();
+const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'plans', 'cfa-l1-may-2027.json'), 'utf8'));
+const days = plan.days, byDate = Object.fromEntries(days.map(r => [r.date, r]));
+
+console.log('--- plan file');
+check('plan validates', E.validate(plan) === null, E.validate(plan));
+check('149 days from 17 Dec 2026 to 14 May 2027', days.length === 149 && days[0].date === '2026-12-17' && days[days.length - 1].date === '2027-05-14');
+check('dates are in order with no gaps', days.every((r, i) => i === 0 || r.date === E.addD(days[i - 1].date, 1)));
+check('xp on offer matches the meta total', days.reduce((s, r) => s + r.xp_available, 0) === plan.meta.total_xp_available, plan.meta.total_xp_available);
+check('every Sunday holds a weekly boss', days.filter(r => new Date(r.date + 'T12:00:00Z').getUTCDay() === 0).every(r => r.checkpoints.includes('weekly_boss')));
+check('topic tests use Compound CFA topic ids', days.flatMap(r => r.checkpoints).filter(c => c.startsWith('topic_test:')).every(c => ['quant','econ','corp','fsa','eq','fi','der','alt','pm','eth'].includes(c.split(':')[1])));
+check('plan file holds nothing personal', !/ubs|raipur/i.test(JSON.stringify(plan)));
+check('bad files are refused', E.validate({}) && E.validate({ days: [{ date: 'x' }] }) && E.validate({ meta: { version: 2 }, days: [{ date: '2027-01-01', xp_available: 1 }] }));
+
+console.log('--- one day');
+const prep = log => ({ on: true, plan, log: log || {}, bosses: {}, startedOn: '2026-12-17' });
+const d1 = '2026-12-17', d2 = '2026-12-18', d3 = '2026-12-19';
+let c = E.compute(prep(), d1);
+check('empty today is pending, not missed', c.days[d1].mark === 'Pending' && c.total === 0, c.days[d1].mark + ' ' + c.total);
+const full = { cfaH: 5, qs: 30, correct: 22, readings: byDate[d1].readings.slice(), errLog: true, mlMin: 90, mlItem: true };
+c = E.compute(prep({ [d1]: full }), d1);
+check('a full day is marked Full', c.days[d1].mark === 'Full', c.days[d1].mark);
+check('a full day scores work, accuracy, ML and the mark', c.days[d1].xp === 50 + 30 * byDate[d1].readings.length + 30 + 20 + 35 + 50, c.days[d1].xp);
+check('the streak starts at 1', c.streak === 1);
+c = E.compute(prep({ [d1]: full }), d2);
+check('par counts up to yesterday at 80%', c.par === Math.round(byDate[d1].xp_available * 0.8), c.par);
+c = E.compute(prep({ [d1]: full }), d3);
+check('an unlogged past day is Missed', c.days[d2].mark === 'Missed' && c.days[d2].xp === -50 && c.streak === 0, c.days[d2].mark + ' ' + c.days[d2].xp);
+const floor = { cfaH: 0.5, qs: 15, correct: 11, errLog: true, mlMin: 10 };
+c = E.compute(prep({ [d1]: full, [d2]: floor }), d3);
+check('the bad-day floor keeps the streak', c.days[d2].mark === 'Floor' && c.days[d2].streak === 2, c.days[d2].mark);
+check('15 questions without the error log is not the floor', E.markOf(byDate[d2], { qs: 15, correct: 10, mlMin: 10 }) === 'Missed');
+check('re-logging a reading on a later day scores it once', (() => {
+  const r = byDate[d1].readings[0];
+  const a = E.compute(prep({ [d1]: full }), d2).total;
+  const b = E.compute(prep({ [d1]: full, [d2]: Object.assign({}, floor, { readings: [r] }) }), d2).total;
+  return b - a === E.compute(prep({ [d1]: full, [d2]: floor }), d2).total - a;
+})());
+
+console.log('--- streaks, shields, multiplier');
+const all = {};
+const kept = days.filter(r => r.date <= '2027-01-16');
+kept.forEach(r => { all[r.date] = { cfaH: r.cfa_hours, qs: Math.max(15, r.questions), correct: Math.ceil(Math.max(15, r.questions) * 0.75), errLog: true, mlMin: Math.round(r.ml_hours * 60) || 10, mlItem: true, readings: r.readings.slice() }; });
+c = E.compute(prep(all), '2027-01-17');
+check('a month of kept days builds a streak', c.days['2027-01-16'].streak === kept.length, c.days['2027-01-16'].streak);
+check('shields are earned every 14 days and capped at 2', c.days['2027-01-16'].shields === 2, c.days['2027-01-16'].shields);
+check('the multiplier reaches 1.2 from day 21', c.days['2027-01-16'].mult === 1.2, c.days['2027-01-16'].mult);
+c = E.compute(prep(all), '2027-01-18');
+check('a shield saves the streak on one missed day', c.days['2027-01-17'].shieldUsed && c.days['2027-01-17'].streak === kept.length && c.days['2027-01-17'].shields === 1);
+c = E.compute(prep(all), '2027-01-19');
+check('a second miss in a row costs 150 more and ends the streak', c.days['2027-01-18'].xp === -200 && c.streak === 0, c.days['2027-01-18'].xp);
+
+console.log('--- weekly boss');
+c = E.compute(prep(all), '2027-01-17');
+const sundays = Object.keys(c.bosses);
+check('a boss result on each Sunday passed', sundays.length >= 4, sundays.join(','));
+check('a fully kept week clears the boss', sundays.slice(1).every(s => c.bosses[s].passes >= 4), sundays.map(s => c.bosses[s].passes).join(','));
+const pv = E.weekPreview(prep(all), '2027-01-14');
+check('the week preview finds the coming Sunday', pv && pv.date === '2027-01-17' && pv.checks.length === 5, pv && pv.date);
+c = E.compute(prep({}), '2027-01-01');
+const lost = Object.values(c.bosses);
+check('empty weeks lose the boss and flag a reflow', lost.length >= 2 && lost.every(b => b.xp === -200) && lost[1].flags.includes('reflow'));
+
+console.log('--- checkpoints and the exam');
+const mockDay = days.find(r => r.checkpoints.some(x => x.startsWith('mock:')));
+const t = E.compute({ on: true, plan, startedOn: mockDay.date, log: { [mockDay.date]: { cfaH: 3, qs: 90, correct: 70, errLog: true, mockPct: 75, mlMin: 0 } } }, mockDay.date);
+check('a mock at target adds 350', t.days[mockDay.date].parts.extra === 350, t.days[mockDay.date].parts.extra);
+const ex = '2027-05-14';
+check('the exam day counts when sat', E.markOf(byDate[ex], { sat: true }) === 'Full' && E.markOf(byDate[ex], {}) === 'Missed');
+
+console.log('--- ranks');
+check('rank at 0 is Candidate', E.rankFor(plan, 0).name === 'Candidate');
+check('rank at 37,500 is the top', E.rankFor(plan, 37500).name === plan.meta.ranks[plan.meta.ranks.length - 1].name && E.rankFor(plan, 37500).next === null);
+check('rank progress is a percentage', E.rankFor(plan, 3000).pct === 50, E.rankFor(plan, 3000).pct);
+
+console.log(fails ? fails + ' FAILURES' : 'ALL PASSED');
+process.exit(fails ? 1 : 0);

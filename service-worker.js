@@ -1,4 +1,4 @@
-const CACHE_NAME = 'compound-v7-6';
+const CACHE_NAME = 'compound-v7-7';
 const SHELL = [
   './',
   './index.html',
@@ -18,7 +18,8 @@ const SHELL = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './plans/cfa-l1-may-2027.json'
 ];
 const VOICE = [
   "./voice/f/big1.mp3",

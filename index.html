@@ -1537,6 +1537,53 @@
   .bk-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--rule); font-size:13px; }
   .bk-row small{ display:block; color:var(--ink-soft); font-size:11.5px; margin-top:2px; }
   .modal p.ai-note{ font-size:12px; border-left:3px solid var(--brass); padding:6px 9px; background:var(--sheet-2); }
+  /* Prep quest */
+  .prep-strip{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 16px; padding:10px 12px; border:1px solid var(--rule); border-left:4px solid var(--brass); border-radius:12px; background:var(--sheet-2); }
+  .prep-strip .pi{ font-size:20px; }
+  .prep-strip .pt{ display:flex; flex-direction:column; flex:1; min-width:150px; }
+  .prep-strip .pt b{ font-size:13px; }
+  .prep-strip .pt span{ font-size:13px; color:var(--ink-soft); }
+  .prep-hero{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:0 0 16px; }
+  @media (min-width:640px){ .prep-hero{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
+  .prep-rank{ padding:14px; border:1px solid var(--rule); border-radius:var(--radius,12px); background:var(--sheet-2); }
+  .prep-rank .lbl{ display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); }
+  .prep-rank b{ display:block; font-family:var(--font-display); font-size:26px; margin:2px 0 8px; }
+  .prep-rank .sub{ display:block; font-size:13px; color:var(--ink-soft); margin-top:6px; font-family:var(--font-mono); }
+  .prep-nums{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+  .prep-nums > div{ border:1px solid var(--rule); border-radius:10px; padding:8px 4px; text-align:center; font-size:11px; color:var(--ink-faint); background:var(--sheet-2); display:flex; flex-direction:column; justify-content:center; }
+  .prep-nums b{ display:block; font-size:18px; color:var(--ink); font-family:var(--font-mono); white-space:nowrap; }
+  .prep-nums .up b{ color:var(--teal); } .prep-nums .down b{ color:var(--brick); }
+  .prep-card{ border:1px solid var(--rule); border-radius:var(--radius,12px); padding:14px; margin:0 0 16px; background:var(--sheet-2); }
+  .prep-card.quest{ border-left:4px solid var(--brass); }
+  .prep-cps{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .prep-cp{ font-size:12px; border-radius:999px; padding:3px 10px; border:1px solid var(--rule-strong); }
+  .prep-cp.boss{ border-color:var(--brass); color:var(--brass); } .prep-cp.mock, .prep-cp.exam{ border-color:var(--brick); color:var(--brick); } .prep-cp.test, .prep-cp.ms{ border-color:var(--teal); color:var(--teal); }
+  .prep-line{ display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--rule); }
+  .prep-line:first-of-type{ border-top:0; }
+  .prep-line .k{ flex:0 0 44px; font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); padding-top:2px; }
+  .prep-line b{ display:block; font-weight:600; }
+  .prep-line .sub{ display:block; font-size:13px; color:var(--ink-soft); margin-top:2px; }
+  .prep-line.floor span{ font-size:13px; color:var(--ink-soft); }
+  .prep-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:13px; color:var(--ink-soft); }
+  .prep-checks > div{ display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:8px; align-items:baseline; padding:6px 0; border-top:1px solid var(--rule); font-size:14px; }
+  .prep-checks > div span{ font-family:var(--font-mono); }
+  .prep-checks > div.ok span{ color:var(--teal); }
+  .prep-checks em{ font-style:normal; font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); }
+  .prep-race{ width:100%; height:auto; display:block; margin:8px 0 4px; }
+  .prep-race polyline{ fill:none; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+  .prep-race .par{ stroke:var(--ink-faint); stroke-dasharray:4 4; }
+  .prep-race .you{ stroke:var(--brass); stroke-width:3; }
+  .prep-legend{ display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-faint); }
+  .prep-legend i{ display:inline-block; width:14px; height:3px; margin-right:5px; vertical-align:middle; background:var(--ink-faint); }
+  .prep-legend i.you{ background:var(--brass); }
+  .prep-next > div{ display:flex; gap:12px; padding:6px 0; border-top:1px solid var(--rule); font-size:14px; }
+  .prep-next span{ flex:0 0 120px; color:var(--ink-faint); font-size:13px; }
+  .prep-modal{ max-height:88vh; overflow:auto; }
+  .prep-modal input[type=number]{ width:100%; }
+  .prep-steps{ padding-left:20px; margin:0 0 10px; } .prep-steps li{ margin:4px 0; font-size:14px; }
+  .prep-script{ width:100%; font-family:var(--font-mono); font-size:11px; border:1px solid var(--rule-strong); border-radius:8px; background:var(--sheet); color:var(--ink); padding:8px; resize:vertical; }
+  .prep-tbl{ width:100%; border-collapse:collapse; font-size:13px; margin:0 0 10px; }
+  .prep-tbl td{ padding:5px 4px; border-top:1px solid var(--rule); } .prep-tbl td:last-child{ text-align:right; font-family:var(--font-mono); }
 </style>
 </head>
 <body>
@@ -1556,6 +1603,7 @@
 <nav class="tabs" id="tabs">
   <button class="tab active" data-tab="today"><span class="dot"></span>Today</button>
   <button class="tab" data-tab="habits">Habits</button>
+  <button class="tab" data-tab="prep">Prep</button>
   <button class="tab" data-tab="calendar">Calendar</button>
   <button class="tab" data-tab="learn">Learn</button>
   <button class="tab" data-tab="goals">Goals</button>
@@ -1569,7 +1617,7 @@
 <div class="wrap">
   <main class="sheet" id="viewRoot"><div class="empty">Loading your ledger…</div></main>
   <div class="footbar">
-    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.6 · 13 Dec</span></span>
+    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.7 · 14 Dec</span></span>
     <span>
       <button id="voiceBtn">voice settings</button>
       &nbsp;·&nbsp;
@@ -1772,7 +1820,7 @@
     try{
       var days = await window.storage.list('day:', false);
       var logs = await window.storage.list('log:', false);
-      var keys = ['meta:goals','meta:app','stats:daily-summary','meta:events','meta:notes','meta:chores','meta:chorelog','meta:skills','meta:practicelog','meta:reviews','meta:brain','meta:aichat','meta:manual','meta:photos','meta:weeks','meta:focus','meta:mood','meta:templates','meta:cfa','meta:achievements','meta:habits'];
+      var keys = ['meta:goals','meta:app','stats:daily-summary','meta:events','meta:notes','meta:chores','meta:chorelog','meta:skills','meta:practicelog','meta:reviews','meta:brain','meta:aichat','meta:manual','meta:photos','meta:weeks','meta:focus','meta:mood','meta:templates','meta:cfa','meta:achievements','meta:habits','meta:prep'];
       if(days && days.keys) keys = keys.concat(days.keys);
       if(logs && logs.keys) keys = keys.concat(logs.keys);
       for (var i=0;i<keys.length;i++){
@@ -1884,7 +1932,7 @@
   /* ---------------- XP and levels ---------------- */
   var XP_BY_WEIGHT = { 1:10, 2:20, 3:40 };
   var STEP_XP = 15, NOTE_XP = 15;
-  function taskXp(t){ return XP_BY_WEIGHT[t.weight || 2] || 20; }
+  function taskXp(t){ if (t && t.src === 'prep') return 0; return XP_BY_WEIGHT[t.weight || 2] || 20; }  // prep tasks score in the Prep tab
   function entryXp(e){ return e.completedXp != null ? e.completedXp : (e.completedWeight || 0) * 10; }
   function levelInfo(xp){
     var level = 1, need = 150, rem = Math.max(0, xp);
@@ -1998,6 +2046,7 @@
     state.templates = await safeGet('meta:templates', []) || [];
     state.mood = await safeGet('meta:mood', {}) || {};
     state.habits = await safeGet('meta:habits', {}) || {};
+    state.prep = await safeGet('meta:prep', {}) || {}; prepVer++;
     state.achInit = window.localStorage.getItem('compound:meta:achievements') != null;
     state.achievements = await safeGet('meta:achievements', {}) || {};
     if (!Array.isArray(state.photos)) state.photos = [];
@@ -2024,6 +2073,7 @@
     await discoverLogYears();
     await loadLogYear(new Date().getFullYear());
     for (var ly = 0; ly < state.logYearsAvailable.length; ly++) await loadLogYear(state.logYearsAvailable[ly]);
+    try{ ensurePrepTasks(); }catch(e){}
   }
 
   async function backfill(){
@@ -2130,7 +2180,7 @@
       lifetimeRate: totalPlanned? Math.round((totalCompleted/totalPlanned)*100) : 0,
       weightedRate: totalPW? Math.round((totalCW/totalPW)*100) : 0,
       totalPlanned: totalPlanned, totalCompleted: totalCompleted, daysLogged: daysLogged,
-      xp: taskXpTotal + (state.meta.bonusXp || 0), xpToday: todayCX
+      xp: taskXpTotal + (state.meta.bonusXp || 0) + prepXp(), xpToday: todayCX
     };
   }
 
@@ -2158,6 +2208,7 @@
     if (depTimer){ clearInterval(depTimer); depTimer = null; }
     if (state.activeTab === 'today') root.innerHTML = renderToday();
     else if (state.activeTab === 'habits') root.innerHTML = renderHabits();
+    else if (state.activeTab === 'prep') root.innerHTML = renderPrep();
     else if (state.activeTab === 'calendar') root.innerHTML = renderCalendar();
     else if (state.activeTab === 'learn') root.innerHTML = renderLearn();
     else if (state.activeTab === 'board') root.innerHTML = renderBoard();
@@ -2270,6 +2321,7 @@
       weekPrioritiesHtml() +
       moodHtml(state.today) +
       hbTodayStrip() +
+      prepTodayStrip() +
       todayCoachHtml(riskCount) +
       '<div class="balance">' +
         ringHtml(completed, planned) +
@@ -4422,6 +4474,7 @@
     root.querySelectorAll('[data-action="delete"]').forEach(function(el){ el.onclick = function(){ deleteTask(el.dataset.id); }; });
     var closeBtn = root.querySelector('[data-action="close-day"]'); if (closeBtn) closeBtn.onclick = closeDay;
     bindHabits();
+    bindPrep();
     var reopenBtn = root.querySelector('[data-action="reopen"]'); if (reopenBtn) reopenBtn.onclick = reopenDay;
     var coachToday = root.querySelector('[data-action="coach-today"]'); if (coachToday) coachToday.onclick = function(){ playIds([pickLine(todayCoachCat())], { force:true }); };
     var startDay = root.querySelector('[data-action="start-day"]');
@@ -4770,6 +4823,7 @@
     syncTodaySummary(); saveSummary();
     render();
     toast('Day closed out.');
+    if (prepOn() && prepRow(state.today) && !prep().log[state.today]) setTimeout(function(){ openPrepLog(state.today); }, 600);
     var streak = computeStats().showUpStreak;
     say(closeCat(), [STREAK_LINES[streak] || null]);
   }
@@ -4856,7 +4910,8 @@
       for (var y in state.logYears){ allLogs[y] = state.logYears[y]; }
       var payload = { exportedAt: new Date().toISOString(), todayDate: state.today, goals: state.goals, events: state.events, days: stats.summary, today: state.day, log: allLogs,
         notes: state.notes, bonusXp: state.meta.bonusXp || 0, voice: voiceSettings(),
-        chores: state.chores, choreLog: state.choreLog, skills: state.skills, practiceLog: state.practiceLog, reviews: state.reviews, brain: state.brain };
+        chores: state.chores, choreLog: state.choreLog, skills: state.skills, practiceLog: state.practiceLog, reviews: state.reviews, brain: state.brain,
+        prep: state.prep && state.prep.plan ? { planId: state.prep.planId, startedOn: state.prep.startedOn, log: state.prep.log || {}, bosses: state.prep.bosses || {} } : undefined };
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
@@ -4935,6 +4990,13 @@
           return have.concat((incoming || []).filter(function(x){ return x && x.id && !ids[x.id]; }));
         }
         if (Array.isArray(data.chores)){ state.chores = mergeById(state.chores, data.chores); await safeSet('meta:chores', state.chores); }
+        if (data.prep && typeof data.prep === 'object' && data.prep.log && typeof data.prep.log === 'object'){
+          var pp = prep();
+          Object.keys(data.prep.log).forEach(function(d){ if (!pp.log[d] && /^\d{4}-\d{2}-\d{2}$/.test(d)) pp.log[d] = data.prep.log[d]; });
+          Object.keys(data.prep.bosses || {}).forEach(function(d){ if (!pp.bosses[d]) pp.bosses[d] = data.prep.bosses[d]; });
+          if (!pp.startedOn && data.prep.startedOn) pp.startedOn = data.prep.startedOn;
+          await savePrep();
+        }
         if (data.choreLog && typeof data.choreLog === 'object'){
           Object.keys(data.choreLog).forEach(function(d){ state.choreLog[d] = Object.assign({}, data.choreLog[d], state.choreLog[d] || {}); });
           await safeSet('meta:chorelog', state.choreLog);
@@ -4960,7 +5022,7 @@
           into an on-device backup (IndexedDB), plus one copy a day.
        3. A key that cannot be read is set aside, never overwritten blindly.
        4. Reset and restore take a backup first, so both can be undone. */
-  var APP_VERSION = '7.6';
+  var APP_VERSION = '7.7';
   var DATA_VERSION = 2;          // bump only with a migration below
   var BK_DB = 'compound-backups', BK_STORE = 'snaps', BK_KEEP_DAILY = 14, BK_KEEP_OTHER = 12;
   var MIGRATIONS = {
@@ -5174,6 +5236,14 @@
     } else if (k === 'compound:meta:habits' && N && O && typeof N === 'object' && typeof O === 'object'){
       out = Object.assign({}, O, N, { list: unionById(N.list, O.list), log: {}, perfect: Object.assign({}, O.perfect, N.perfect), weekBonus: Object.assign({}, O.weekBonus, N.weekBonus), milestones: Object.assign({}, O.milestones, N.milestones) });
       [O.log || {}, N.log || {}].forEach(function(src){ Object.keys(src).forEach(function(d){ out.log[d] = Object.assign(out.log[d] || {}, src[d]); }); });
+    } else if (k === 'compound:meta:prep' && N && O && typeof N === 'object' && typeof O === 'object'){
+      // the plan comes from whichever copy loaded it last; each logged day keeps its newest edit
+      var planSrc = (O.importedAt || '') > (N.importedAt || '') ? O : N;
+      out = Object.assign({}, O, N, { plan: planSrc.plan || N.plan || O.plan, planId: planSrc.planId || N.planId || O.planId, importedAt: planSrc.importedAt || N.importedAt || O.importedAt,
+        startedOn: [N.startedOn, O.startedOn].filter(Boolean).sort()[0] || null, log: {}, bosses: {}, added: Object.assign({}, O.added, N.added), sheetSent: {},
+        sheet: (N.sheet && N.sheet.url) ? N.sheet : (O.sheet && O.sheet.url) ? O.sheet : (N.sheet || O.sheet) });
+      [O.log || {}, N.log || {}].forEach(function(src){ Object.keys(src).forEach(function(d){ var cur = out.log[d], x = src[d]; if (!cur || ((x && x.at) || '') >= ((cur && cur.at) || '')) out.log[d] = x; }); });
+      [O.bosses || {}, N.bosses || {}].forEach(function(src){ Object.keys(src).forEach(function(d){ out.bosses[d] = Object.assign(out.bosses[d] || {}, src[d]); }); });
     } else if (k === 'compound:meta:app' && N && O){
       out = Object.assign({}, O, N, {
         bonusXp: Math.max(N.bonusXp || 0, O.bonusXp || 0), maxLevel: Math.max(N.maxLevel || 0, O.maxLevel || 0),
@@ -5954,6 +6024,7 @@
         }
       }, w2));
     }
+    try{ prepReminders(at, now, c); }catch(e){}
   }
   function icsEscape(s){ return String(s).replace(/[\\;,]/g, function(c){ return '\\' + c; }).replace(/\n/g, '\\n'); }
   function icsStamp(ds, hm){ return ds.replace(/-/g, '') + 'T' + hm.replace(':', '') + '00'; }
@@ -5979,6 +6050,7 @@
       '<p>While Compound is open, it can remind you 5 minutes before each time block, when a focus block ends, and in the evening if the day is still open.</p>' +
       '<label class="wk-pri-row opt-row"><input type="checkbox" id="remOn"'+(c.on ? ' checked' : '')+'> <span>Turn on reminders</span></label>' +
       '<label class="wk-pri-row opt-row"><input type="checkbox" id="remBlocks"'+(c.blocks ? ' checked' : '')+'> <span>5 minutes before time blocks</span></label>' +
+      (prepOn() ? '<label class="wk-pri-row opt-row"><input type="checkbox" id="remPrep"'+(c.prep !== false ? ' checked' : '')+'> <span>Prep: today\'s quest at '+escapeHtml(prepPlanTime(state.today))+', and a streak check at 23:30</span></label>' : '') +
       '<div class="field-row" style="margin-top:6px;"><div><span class="field-label">Evening close-out nudge</span><input type="time" id="remEve" value="'+escapeHtml(c.evening || '21:30')+'"></div></div>' +
       (perm === 'denied' ? '<p class="ai-note">Notifications are blocked for this site. Allow them in the browser’s site settings.</p>' :
         perm === 'unsupported' ? '<p class="ai-note">This browser cannot show notifications here. On iPad and iPhone, install Compound to the home screen first (iPadOS 16.4 or later).</p>' : '') +
@@ -5988,7 +6060,7 @@
       '<div class="row-btns"><button class="btn ghost small" id="remTest">Test</button><button class="btn small" id="remSaveBtn">Save</button></div></div></div>';
     var close = function(){ modalRoot.innerHTML = ''; };
     document.getElementById('modalBg').addEventListener('click', function(e){ if (e.target.id === 'modalBg') close(); });
-    var read = function(){ return { on: document.getElementById('remOn').checked, blocks: document.getElementById('remBlocks').checked, evening: document.getElementById('remEve').value || '21:30' }; };
+    var read = function(){ var rp = document.getElementById('remPrep'); return Object.assign({}, remConf(), { on: document.getElementById('remOn').checked, blocks: document.getElementById('remBlocks').checked, evening: document.getElementById('remEve').value || '21:30' }, rp ? { prep: rp.checked } : {}); };
     document.getElementById('remSaveBtn').onclick = async function(){
       var nc = read(); remSave(nc);
       if (nc.on && typeof Notification !== 'undefined' && Notification.permission === 'default'){ try{ await Notification.requestPermission(); }catch(e){} }
@@ -6511,6 +6583,616 @@
     var b = root.querySelector('.hb-board'); if (b && !b.dataset.scrolled){ var now = b.querySelector('.dh.now'); if (now) b.scrollLeft = Math.max(0, now.offsetLeft - b.clientWidth * .75); b.dataset.scrolled = 1; }
   }
 
+  /* ---------------- Prep quest: CFA and ML schedule ----------------
+     meta:prep = { on, plan:{ meta, days[] }, planId, importedAt, startedOn, toToday,
+                   log:{ 'YYYY-MM-DD': { cfaH, qs, correct, readings[], errLog, mlMin, mlItem, mlOut, testPct, mockPct, milestone, sat, at } },
+                   bosses:{ 'YYYY-MM-DD' (a Sunday): { moved } }, added:{ 'YYYY-MM-DD': 1 },
+                   sheet:{ url, secret }, sheetSent:{ 'YYYY-MM-DD': hash } }
+     A new key with defaults: nothing older is moved or renamed. Every score is worked out again
+     from the log each time, so fixing a past day is safe and never double counts. */
+  /* PREP-ENGINE START */
+  var PrepEngine = (function(){
+    var DEFAULT_RULES = {
+      per_cfa_hour:10, per_new_reading:30, per_question:1,
+      accuracy_bonus:{ bar_through_W5:65, bar_from_W6:70, at_bar:20, at_80:40, min_questions:15 },
+      per_ml_hour:10, ml_item:20, ml_weekly_output:100, ml_portfolio_piece:250,
+      day_mark:{ Full:50, Floor:20, Missed:-50 },
+      topic_test:{ done:60, pass_70:60 }, mock:{ done:200, hit_target:150 },
+      weekly_boss:{ '5_of_5':300, '4_of_5':200, '3_of_5':-100, '2_or_less':-200 },
+      milestones:{ exam:1000 },
+      streak_multiplier:[[7,1.1],[21,1.2],[50,1.3]], shields:{ earn_every_kept_days:14, max_held:2 },
+      comeback_bonus:25, second_miss_in_a_row:-150
+    };
+    function addD(ds, n){ var d = new Date(ds + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+    function num(v){ v = +v; return isFinite(v) && v > 0 ? v : 0; }
+    function pct(v){ if (v === '' || v == null) return null; v = +v; return isFinite(v) ? Math.max(0, Math.min(100, v)) : null; }
+    function rulesOf(plan){ var r = plan && plan.meta && plan.meta.xp_rules; return r && typeof r === 'object' ? r : DEFAULT_RULES; }
+    function rowsOf(plan){ var m = {}; ((plan && plan.days) || []).forEach(function(r){ if (r && r.date) m[r.date] = r; }); return m; }
+    function cps(r, kind){ return ((r && r.checkpoints) || []).filter(function(c){ return c === kind || c.indexOf(kind + ':') === 0; }); }
+    function mlFloor(r){ return /ML lesson check/i.test((r && r.minimum_target) || ''); }
+    function floorMet(r, L){
+      if (!L) return false;
+      if (r.day_type === 'exam') return !!L.sat;
+      if (/15 CFA questions/i.test(r.minimum_target || '')){
+        var q = num(L.qs) >= 15 && !!L.errLog;
+        return q && (!mlFloor(r) || num(L.mlMin) > 0 || !!L.mlItem);
+      }
+      return num(L.cfaH) >= 0.3 || num(L.qs) >= 15;
+    }
+    function markOf(r, L){
+      if (!floorMet(r, L)) return 'Missed';
+      if (r.day_type === 'exam') return 'Full';
+      var h = num(r.cfa_hours);
+      return (h <= 0 || num(L.cfaH) >= 0.8 * h - 1e-9) ? 'Full' : 'Floor';
+    }
+    function multFor(R, streak){ var m = 1; (R.streak_multiplier || []).forEach(function(p){ if (streak >= p[0]) m = p[1]; }); return m; }
+    function rankFor(plan, xp){
+      var ranks = (plan && plan.meta && plan.meta.ranks) || [{ rank:1, name:'Candidate', xp:0 }];
+      var cur = ranks[0], next = null;
+      for (var i = 0; i < ranks.length; i++){ if (xp >= ranks[i].xp){ cur = ranks[i]; next = ranks[i + 1] || null; } }
+      return { rank: cur.rank, name: cur.name, from: cur.xp, next: next, pct: next ? Math.max(0, Math.min(100, Math.round((xp - cur.xp) / (next.xp - cur.xp) * 100))) : 100 };
+    }
+    // XP from the work itself, before the mark, the streak multiplier and penalties
+    function dayParts(r, L, R, counted){
+      var p = { work:0, acc:0, ml:0, extra:0, notes:[] };
+      if (!L) return p;
+      var acc = R.accuracy_bonus || {}, bar = r.accuracy_bar || (r.week <= 5 ? acc.bar_through_W5 : acc.bar_from_W6) || 70;
+      p.work += Math.round(num(L.cfaH) * (R.per_cfa_hour || 0));
+      (L.readings || []).forEach(function(x){
+        if (counted[x] || (r.readings || []).indexOf(x) === -1) return;
+        counted[x] = 1;
+        p.work += x === 'PSM' ? 100 : (R.per_new_reading || 0);
+      });
+      var qs = Math.min(num(L.qs), 400), c = Math.min(num(L.correct), qs);
+      p.work += Math.round(qs * (R.per_question || 0));
+      if (qs >= (acc.min_questions || 15)){
+        var a = c / qs * 100;
+        if (a >= 80) p.acc = acc.at_80 || 0; else if (a >= bar) p.acc = acc.at_bar || 0;
+      }
+      p.ml += Math.round(num(L.mlMin) / 60 * (R.per_ml_hour || 0)) + (L.mlItem && r.ml_target ? (R.ml_item || 0) : 0);
+      if (L.mlOut && r.ml_output) p.extra += /on GitHub/i.test(r.ml_target || '') ? (R.ml_portfolio_piece || 0) : (R.ml_weekly_output || 0);
+      var t = pct(L.testPct), mk = pct(L.mockPct), tt = R.topic_test || {}, mo = R.mock || {};
+      if (t != null && cps(r, 'topic_test').length) p.extra += (tt.done || 0) + (t >= 70 ? (tt.pass_70 || 0) : 0);
+      if (mk != null && cps(r, 'mock').length) p.extra += (mo.done || 0) + (mk >= (r.mock_target_pct || 70) ? (mo.hit_target || 0) : 0);
+      if (L.milestone) cps(r, 'milestone').forEach(function(m){ p.extra += ((R.milestones || {})[m.split(':')[1]] || 0); });
+      if (L.sat && cps(r, 'exam').length) p.extra += ((R.milestones || {}).exam || 0);
+      return p;
+    }
+    function bossFor(rows, logs, marks, sun, start, prev, R, bosses){
+      var days = [], d = addD(sun, -6);
+      for (var i = 0; i < 7; i++, d = addD(d, 1)) if (d >= start && rows[d]) days.push(d);
+      if (!days.length) return null;
+      var planned = {}, done = {}, pQ = 0, sQ = 0, sC = 0, pH = 0, sH = 0, pMl = 0, sMl = 0, outRow = null, floorOk = true;
+      days.forEach(function(ds){
+        var r = rows[ds], L = logs[ds] || {};
+        (r.readings || []).forEach(function(x){ planned[x] = 1; });
+        (L.readings || []).forEach(function(x){ done[x] = 1; });
+        pQ += num(r.questions); sQ += num(L.qs); sC += Math.min(num(L.correct), num(L.qs));
+        pH += num(r.cfa_hours); sH += num(L.cfaH);
+        pMl += num(r.ml_hours) * 60; sMl += num(L.mlMin);
+        if (r.ml_output) outRow = ds;
+        if (marks[ds] === 'Missed') floorOk = false;
+      });
+      var missing = Object.keys(planned).filter(function(x){ return !done[x]; });
+      var moved = !!(bosses && bosses[sun] && bosses[sun].moved);
+      var bar = rows[sun].accuracy_bar || 70;
+      var checks = [
+        { id:'readings', label: Object.keys(planned).length ? 'Readings done' : 'Questions at 90% of plan',
+          pass: Object.keys(planned).length ? (missing.length === 0 || (missing.length === 1 && moved)) : sQ >= 0.9 * pQ,
+          detail: Object.keys(planned).length ? (Object.keys(planned).length - missing.length) + ' of ' + Object.keys(planned).length : sQ + ' of ' + pQ },
+        { id:'accuracy', label:'Accuracy ' + bar + '%+', pass: sQ > 0 && sC / sQ * 100 >= bar, detail: sQ ? Math.round(sC / sQ * 100) + '%' : 'no questions' },
+        { id:'hours', label:'CFA hours at 90%', pass: sH >= 0.9 * pH - 1e-9, detail: (Math.round(sH * 10) / 10) + ' of ' + (Math.round(pH * 10) / 10) },
+        { id:'floor', label:'Floor kept every day', pass: floorOk, detail: days.filter(function(x){ return marks[x] && marks[x] !== 'Missed'; }).length + ' of ' + days.length },
+        { id:'ml', label: outRow ? 'ML output done' : 'ML time at 90%', pass: outRow ? !!(logs[outRow] && logs[outRow].mlOut) : (pMl <= 0 || sMl >= 0.9 * pMl),
+          detail: outRow ? ((logs[outRow] && logs[outRow].mlOut) ? 'done' : 'not yet') : Math.round(sMl) + ' of ' + Math.round(pMl) + ' min' }
+      ];
+      var passes = checks.filter(function(c){ return c.pass; }).length, B = R.weekly_boss || {};
+      var xp = passes >= 5 ? (B['5_of_5'] || 0) : passes === 4 ? (B['4_of_5'] || 0) : passes === 3 ? (B['3_of_5'] || 0) : (B['2_or_less'] || 0);
+      var flags = [];
+      if (5 - passes >= 2) flags.push('ml_floor');
+      if (passes < 4 && prev && prev.passes < 4) flags.push('reflow');
+      return { date:sun, checks:checks, passes:passes, xp:xp, flags:flags, days:days };
+    }
+    // The whole timeline, worked out from the log. today = local date string.
+    function compute(prep, today){
+      var plan = prep && prep.plan, R = rulesOf(plan), rows = rowsOf(plan), logs = (prep && prep.log) || {};
+      var list = ((plan && plan.days) || []).map(function(r){ return r.date; }).filter(Boolean).sort();
+      var out = { days:{}, bosses:{}, total:0, streak:0, best:0, shields:0, mult:1, start:null, end:list[list.length - 1] || null };
+      if (!list.length) return finish(out, plan, rows, today);
+      var start = list[0];
+      if (prep.startedOn && prep.startedOn > start) start = prep.startedOn;
+      out.start = start;
+      var counted = {}, marks = {}, streak = 0, best = 0, shields = 0, prevMiss = false, cum = 0, prevBoss = null;
+      var sh = R.shields || {}, earn = sh.earn_every_kept_days || 14, maxS = sh.max_held || 2, M = R.day_mark || {};
+      for (var k = 0; k < list.length; k++){
+        var ds = list[k];
+        if (ds < start || ds > today) continue;
+        var r = rows[ds], L = logs[ds] || null, parts = dayParts(r, L, R, counted), mark = markOf(r, L);
+        var pending = ds === today && mark === 'Missed';
+        var rec = { date:ds, mark: pending ? 'Pending' : mark, parts:parts, shieldUsed:false, comeback:0, penalty:0, mult:1, xp:0 };
+        if (pending){
+          rec.xp = parts.work + parts.acc + parts.ml + parts.extra;
+          rec.streak = streak;
+        } else if (mark === 'Missed'){
+          rec.penalty = M.Missed || 0;
+          if (prevMiss){ rec.penalty += (R.second_miss_in_a_row || 0); streak = 0; }
+          else if (shields > 0){ shields--; rec.shieldUsed = true; }
+          else streak = 0;
+          rec.xp = parts.work + parts.acc + parts.ml + parts.extra + rec.penalty;
+          rec.streak = streak; prevMiss = true;
+        } else {
+          streak++; if (streak > best) best = streak;
+          if (streak % earn === 0 && shields < maxS) shields++;
+          rec.mult = multFor(R, streak);
+          if (mark === 'Full' && prevMiss) rec.comeback = R.comeback_bonus || 0;
+          rec.xp = Math.round((parts.work + parts.acc + parts.ml + (M[mark] || 0)) * rec.mult) + parts.extra + rec.comeback;
+          rec.streak = streak; prevMiss = false;
+        }
+        marks[ds] = rec.mark;
+        cum += rec.xp;
+        if (cps(r, 'weekly_boss').length && (ds < today || L)){
+          var b = bossFor(rows, logs, marks, ds, start, prevBoss, R, prep.bosses);
+          if (b){ out.bosses[ds] = b; cum += b.xp; rec.boss = b; prevBoss = b; }
+        }
+        rec.cum = cum; rec.shields = shields;
+        out.days[ds] = rec;
+      }
+      out.total = cum; out.streak = streak; out.best = best; out.shields = shields; out.mult = multFor(R, streak);
+      out.marks = marks;
+      return finish(out, plan, rows, today);
+    }
+    function finish(out, plan, rows, today){
+      out.rank = rankFor(plan, Math.max(0, out.total));
+      var y = addD(today, -1), par = 0, frac = (plan && plan.meta && plan.meta.par_fraction) || 0.8;
+      Object.keys(rows).forEach(function(ds){ if (out.start && ds >= out.start && ds <= y) par += num(rows[ds].xp_available) * frac; });
+      out.par = Math.round(par);
+      out.vsPar = Math.round(Math.max(0, out.total) - out.par);
+      return out;
+    }
+    // The live state of the week holding `ds`, for the "This week" card before Sunday arrives
+    function weekPreview(prep, today){
+      var plan = prep && prep.plan, R = rulesOf(plan), rows = rowsOf(plan), logs = (prep && prep.log) || {};
+      var sun = today, guard = 0;
+      while (rows[sun] && !cps(rows[sun], 'weekly_boss').length && guard++ < 7) sun = addD(sun, 1);
+      if (!rows[sun] || !cps(rows[sun], 'weekly_boss').length) return null;
+      var tl = compute(prep, today), start = tl.start || today;
+      return bossFor(rows, logs, tl.marks || {}, sun, start, null, R, prep.bosses);
+    }
+    function validate(plan){
+      if (!plan || typeof plan !== 'object' || !Array.isArray(plan.days) || !plan.days.length) return 'This file has no days in it.';
+      var bad = plan.days.filter(function(r){ return !r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '') || typeof r.xp_available !== 'number'; }).length;
+      if (bad) return bad + ' rows are missing a date or xp_available.';
+      if (plan.meta && plan.meta.version != null && plan.meta.version !== 1) return 'This plan file is version ' + plan.meta.version + ', and Compound reads version 1.';
+      return null;
+    }
+    return { compute:compute, weekPreview:weekPreview, validate:validate, rankFor:rankFor, markOf:markOf, floorMet:floorMet, rows:rowsOf, rules:rulesOf, addD:addD, DEFAULT_RULES:DEFAULT_RULES };
+  })();
+  /* PREP-ENGINE END */
+  var PREP_PLAN_URL = './plans/cfa-l1-may-2027.json';
+  var PREP_SHEET_NAME = 'Compound Prep Log';
+  var prepMemo = { v:-1, today:null, out:null }, prepVer = 0;
+  function prep(){
+    if (!state.prep || typeof state.prep !== 'object') state.prep = {};
+    var p = state.prep;
+    ['log','bosses','added','sheetSent'].forEach(function(k){ if (!p[k] || typeof p[k] !== 'object' || Array.isArray(p[k])) p[k] = {}; });
+    if (!p.sheet || typeof p.sheet !== 'object') p.sheet = { url:'', secret:'' };
+    if (p.toToday == null) p.toToday = true;
+    return p;
+  }
+  function savePrep(){ prepVer++; return safeSet('meta:prep', prep()); }
+  function prepOn(){ var p = prep(); return !!(p.on && p.plan && Array.isArray(p.plan.days) && p.plan.days.length); }
+  function prepCalc(){
+    if (!prepOn()) return null;
+    if (prepMemo.v === prepVer && prepMemo.today === state.today && prepMemo.out) return prepMemo.out;
+    var out = null;
+    try{ out = PrepEngine.compute(prep(), state.today); }catch(e){ out = null; }
+    prepMemo = { v:prepVer, today:state.today, out:out };
+    return out;
+  }
+  function prepXp(){ var c = prepCalc(); return c ? Math.max(0, c.total) : 0; }
+  function prepRow(ds){ var p = prep(); if (!p.plan || !Array.isArray(p.plan.days)) return null; for (var i = 0; i < p.plan.days.length; i++) if (p.plan.days[i].date === ds) return p.plan.days[i]; return null; }
+  function prepCp(r){
+    return (r.checkpoints || []).map(function(c){
+      var k = c.split(':')[0], v = c.split(':')[1] || '';
+      if (k === 'weekly_boss') return ['boss','Weekly boss'];
+      if (k === 'topic_test') return ['test', (CFA_TOPICS.find(function(t){ return t.id === v; }) || { name:v }).name + ' topic test'];
+      if (k === 'mock') return ['mock','Mock ' + v + (r.mock_target_pct ? ' · target ' + r.mock_target_pct + '%' : '')];
+      if (k === 'exam') return ['exam','Exam day'];
+      if (k === 'milestone'){
+        var names = { mixed_60_set:'Mixed 60-question set 65%+', cfa_160_hours:'160 CFA hours', ml_diagnostics:'ML diagnostics', pd_model_v1:'PD model v1', first_pass_done:'First pass done', var_backtest:'VaR backtest', nn_pd_comparison:'NN PD comparison', work_day_1:'Work starts' };
+        return ['ms', names[v] || v.replace(/_/g, ' ')];
+      }
+      return ['ms', c];
+    });
+  }
+  function prepPlanTime(ds){
+    var pt = prep().plan && prep().plan.meta && prep().plan.meta.plan_time, t = '10:00';
+    if (pt && typeof pt === 'object') Object.keys(pt).forEach(function(k){
+      var m = k.match(/^(until|from)_(\d{4}-\d{2}-\d{2})$/); if (!m) return;
+      if ((m[1] === 'until' && ds <= m[2]) || (m[1] === 'from' && ds >= m[2])) t = pt[k];
+    });
+    return t;
+  }
+  // Today's CFA and ML items go on Today once per date. Fixed ids keep two synced devices from adding them twice.
+  function ensurePrepTasks(){
+    if (!prepOn()) return;
+    var p = prep(), ds = state.today, r = prepRow(ds);
+    if (!r || p.toToday === false || p.added[ds]) return;
+    var have = {}; (state.day.tasks || []).forEach(function(t){ have[t.id] = 1; });
+    var add = [];
+    if (r.cfa_target && !have['prep-cfa-' + ds]) add.push({ id:'prep-cfa-' + ds, text:('CFA · ' + r.cfa_target).slice(0, 140), completed:false, goalRef:null, weight:3, src:'prep' });
+    if (r.ml_target && !have['prep-ml-' + ds]) add.push({ id:'prep-ml-' + ds, text:('ML · ' + r.ml_target).slice(0, 140), completed:false, goalRef:null, weight:2, src:'prep' });
+    p.added[ds] = 1; savePrep();
+    if (!add.length) return;
+    state.day.tasks = state.day.tasks.concat(add);
+    saveDay(); syncTodaySummary(); saveSummary();
+  }
+  function prepTodayStrip(){
+    if (!prepOn()) return '';
+    var r = prepRow(state.today); if (!r) return '';
+    var c = prepCalc(), L = prep().log[state.today], rec = c && c.days[state.today];
+    var status = L ? (rec ? (rec.mark === 'Pending' ? 'logged, below the floor so far' : rec.mark + ' · ' + (rec.xp >= 0 ? '+' : '') + rec.xp + ' xp') : 'logged') : '+' + r.xp_available + ' xp on offer';
+    return '<div class="prep-strip"><span class="pi">📘</span><div class="pt"><b>Prep · week ' + r.week + '</b><span>' + escapeHtml(status) + (c ? ' · 🔥 ' + c.streak : '') + '</span></div>' +
+      '<button class="btn small" data-prep-log="' + state.today + '">' + (L ? 'Edit log' : 'Log today') + '</button><button class="btn ghost small" data-prep-go>Open</button></div>';
+  }
+  function prepFmtH(h){ h = +h || 0; var m = Math.round(h * 60); return m < 60 ? m + ' min' : (m % 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : (m / 60) + ' h'); }
+  function prepRaceSvg(c){
+    var p = prep(), rows = p.plan.days, start = c.start, pts = [], parPts = [], par = 0, frac = (p.plan.meta && p.plan.meta.par_fraction) || 0.8, i;
+    var list = rows.filter(function(r){ return r.date >= start; });
+    if (!list.length) return '';
+    var maxPar = list.reduce(function(s, r){ return s + r.xp_available * frac; }, 0), maxY = Math.max(maxPar, c.total, 1), W = 300, H = 110;
+    for (i = 0; i < list.length; i++){
+      par += list[i].xp_available * frac;
+      var x = (i / Math.max(1, list.length - 1)) * W;
+      parPts.push(x.toFixed(1) + ',' + (H - par / maxY * H).toFixed(1));
+      var rec = c.days[list[i].date];
+      if (rec && list[i].date < state.today) pts.push(x.toFixed(1) + ',' + (H - Math.max(0, rec.cum) / maxY * H).toFixed(1));
+      else if (rec && list[i].date === state.today && prep().log[state.today]) pts.push(x.toFixed(1) + ',' + (H - Math.max(0, rec.cum) / maxY * H).toFixed(1));
+    }
+    return '<svg class="prep-race" viewBox="-4 -6 308 122" role="img" aria-label="Your XP against par"><polyline class="par" points="' + parPts.join(' ') + '"/>' +
+      (pts.length ? '<polyline class="you" points="' + pts.join(' ') + '"/>' : '') + '</svg>' +
+      '<div class="prep-legend"><span><i class="you"></i>You</span><span><i class="par"></i>Par (80% of the XP on offer)</span><span style="margin-left:auto;">' + escapeHtml(prettyDate(start)) + ' to ' + escapeHtml(prettyDate(list[list.length - 1].date)) + '</span></div>';
+  }
+  function renderPrep(){
+    var p = prep();
+    if (!prepOn()){
+      return '<h2 class="section-title">Prep</h2><p class="section-sub">A day-by-day quest for CFA Level I and ML: today\'s targets, XP for the work you log, a streak the bad-day floor keeps alive, ranks, and a weekly boss on Sunday.</p>' +
+        '<div class="prep-card"><b>CFA Level I, May 2027 fast track</b><p class="hb-stat">17 Dec 2026 to 14 May 2027. First pass by 14 Mar, six mocks, an ML track for risk modelling. 42,657 XP on offer.</p>' +
+        '<div class="row-btns" style="justify-content:flex-start;"><button class="btn" data-prep-load>Start this plan</button><button class="btn ghost small" data-prep-file>Import a plan file</button></div></div>' +
+        '<input type="file" id="prepFile" accept="application/json,.json" style="display:none">';
+    }
+    var c = prepCalc() || { total:0, streak:0, best:0, shields:0, mult:1, days:{}, bosses:{}, rank:{ name:'Candidate', pct:0, next:null }, par:0, vsPar:0, start:state.today };
+    var ds = state.prepDay && prepRow(state.prepDay) ? state.prepDay : (prepRow(state.today) ? state.today : (c.start > state.today ? c.start : (c.end || state.today)));
+    var r = prepRow(ds), L = p.log[ds], rec = c.days[ds], R = PrepEngine.rules(p.plan);
+    var rk = c.rank, nextTxt = rk.next ? (rk.next.xp - Math.max(0, c.total)) + ' xp to ' + rk.next.name : 'Top rank';
+    var head = '<h2 class="section-title">Prep</h2>' +
+      '<div class="prep-hero"><div class="prep-rank"><span class="lbl">Rank</span><b>' + escapeHtml(rk.name) + '</b><div class="hb-bar gold"><span style="width:' + rk.pct + '%"></span></div><span class="sub">' + Math.max(0, c.total).toLocaleString() + ' xp · ' + escapeHtml(nextTxt) + '</span></div>' +
+      '<div class="prep-nums"><div><b>' + (c.streak ? '🔥' : '') + c.streak + '</b>streak</div><div><b>' + c.best + '</b>best</div><div><b>' + (c.shields ? '🛡'.repeat(c.shields) : '0') + '</b>shields</div><div><b>×' + c.mult + '</b>multiplier</div>' +
+      '<div class="' + (c.vsPar >= 0 ? 'up' : 'down') + '"><b>' + (c.vsPar >= 0 ? '+' : '') + c.vsPar.toLocaleString() + '</b>vs par</div></div></div>';
+    var quest = '';
+    if (r){
+      var cp = prepCp(r).map(function(x){ return '<span class="prep-cp ' + x[0] + '">' + escapeHtml(x[1]) + '</span>'; }).join('');
+      var label = ds === state.today ? 'Today' : ds === addDays(state.today, -1) ? 'Yesterday' : ds === addDays(state.today, 1) ? 'Tomorrow' : prettyDate(ds);
+      var stat = rec ? (rec.mark === 'Pending' ? 'Below the floor so far' : rec.mark + (rec.shieldUsed ? ' · shield used' : '') + ' · ' + (rec.xp >= 0 ? '+' : '') + rec.xp + ' xp' + (rec.mult > 1 ? ' (×' + rec.mult + ')' : '')) : (ds > state.today ? 'Coming up' : 'Not logged');
+      quest = '<div class="hb-daynav"><button data-prep-day="-1" aria-label="Previous day">‹</button><b>' + escapeHtml(label) + ' · week ' + r.week + '</b><button data-prep-day="1" aria-label="Next day">›</button></div>' +
+        '<div class="prep-card quest">' + (cp ? '<div class="prep-cps">' + cp + '</div>' : '') +
+        '<div class="prep-line"><span class="k">CFA</span><div><b>' + escapeHtml(r.cfa_target) + '</b><span class="sub">' + prepFmtH(r.cfa_hours) + ' · ' + r.questions + ' questions · accuracy bar ' + r.accuracy_bar + '%</span>' +
+          ((r.readings || []).length ? '<span class="sub">Readings: ' + escapeHtml(r.readings.join(', ')) + '</span>' : '') + '</div></div>' +
+        (r.ml_target ? '<div class="prep-line"><span class="k">ML</span><div><b>' + escapeHtml(r.ml_target) + '</b>' + (r.ml_hours ? '<span class="sub">' + prepFmtH(r.ml_hours) + '</span>' : '') + '</div></div>' : '') +
+        '<div class="prep-line floor"><span class="k">Floor</span><div><span>' + escapeHtml(r.minimum_target) + '</span></div></div>' +
+        '<div class="prep-foot"><span>' + escapeHtml(stat) + ' · up to ' + r.xp_available + ' xp</span>' +
+        (ds <= state.today ? '<button class="btn small" data-prep-log="' + ds + '">' + (L ? 'Edit log' : 'Log this day') + '</button>' : '') + '</div></div>';
+    } else quest = '<div class="prep-card"><p class="hb-stat">No plan row for this day.</p></div>';
+    var wk = null; try{ wk = PrepEngine.weekPreview(p, ds <= state.today ? ds : state.today); }catch(e){}
+    var week = wk ? '<div class="hb-sec"><h3>Weekly boss · ' + escapeHtml(prettyDate(wk.date)) + '</h3><p>The week passes with 4 of 5. 5/5 +' + (R.weekly_boss['5_of_5']) + ' xp, 4/5 +' + R.weekly_boss['4_of_5'] + ', 3/5 ' + R.weekly_boss['3_of_5'] + ', 2 or fewer ' + R.weekly_boss['2_or_less'] + '.</p>' +
+      '<div class="prep-checks">' + wk.checks.map(function(x){ return '<div class="' + (x.pass ? 'ok' : 'no') + '"><span>' + (x.pass ? '✓' : '·') + '</span><b>' + escapeHtml(x.label) + '</b><em>' + escapeHtml(x.detail) + '</em></div>'; }).join('') + '</div>' +
+      (c.bosses[wk.date] ? '<p class="hb-stat">Result: <b>' + c.bosses[wk.date].passes + ' of 5</b>, ' + (c.bosses[wk.date].xp >= 0 ? '+' : '') + c.bosses[wk.date].xp + ' xp' + (c.bosses[wk.date].flags.indexOf('reflow') >= 0 ? ' · two failing weeks in a row: time to reflow the plan' : c.bosses[wk.date].flags.indexOf('ml_floor') >= 0 ? ' · next week ML drops to its floor' : '') + '</p>' : '') + '</div>' : '';
+    var upcoming = p.plan.days.filter(function(x){ return x.date >= state.today && (x.checkpoints || []).some(function(k){ return k !== 'weekly_boss'; }); }).slice(0, 4);
+    var next = upcoming.length ? '<div class="hb-sec"><h3>Next checkpoints</h3><div class="prep-next">' + upcoming.map(function(x){ return '<div><span>' + escapeHtml(prettyDate(x.date)) + '</span><b>' + escapeHtml(prepCp(x).filter(function(y){ return y[0] !== 'boss'; }).map(function(y){ return y[1]; }).join(' · ')) + '</b></div>'; }).join('') + '</div></div>' : '';
+    var race = '<div class="hb-sec"><h3>Race against par</h3><p>' + (c.vsPar >= 0 ? 'You are ' + c.vsPar.toLocaleString() + ' xp ahead of par.' : 'You are ' + (-c.vsPar).toLocaleString() + ' xp behind par.') + ' Par ends near Managing Director; Partner means beating it most weeks.</p>' + prepRaceSvg(c) + '</div>';
+    var sheetOn = !!(p.sheet && p.sheet.url);
+    var tools = '<div class="hb-sec"><h3>Settings</h3><div class="row-btns" style="justify-content:flex-start;flex-wrap:wrap;">' +
+      '<button class="btn ghost small" data-prep-sheet>' + (sheetOn ? 'Google Sheet sync: on' : 'Set up Google Sheet sync') + '</button>' +
+      '<button class="btn ghost small" data-prep-ics>Add next 14 days of study blocks to my calendar</button>' +
+      '<button class="btn ghost small" data-prep-today>' + (p.toToday === false ? 'Put prep on Today: off' : 'Put prep on Today: on') + '</button>' +
+      '<button class="btn ghost small" data-prep-rules>How XP works</button>' +
+      '<button class="btn ghost small" data-prep-off>Turn off</button></div>' +
+      (sheetOn && p.sheet.lastError ? '<p class="ai-note">Last sheet sync failed: ' + escapeHtml(p.sheet.lastError) + '</p>' : '') + '</div>';
+    return head + quest + week + race + next + tools;
+  }
+  function prepNum(id){ var el = document.getElementById(id); if (!el || el.value === '') return null; var v = +el.value; return isFinite(v) ? v : null; }
+  function openPrepLog(ds){
+    var p = prep(), r = prepRow(ds); if (!r) return;
+    var L = Object.assign({ readings:[] }, p.log[ds] || {}), modalRoot = document.getElementById('modalRoot');
+    var has = function(k){ return (r.checkpoints || []).some(function(c){ return c === k || c.indexOf(k + ':') === 0; }); };
+    var isSun = has('weekly_boss'), mock = has('mock'), test = has('topic_test') || (r.checkpoints || []).indexOf('milestone:mixed_60_set') >= 0, ms = has('milestone'), exam = has('exam');
+    var mlFloor = /ML lesson check/i.test(r.minimum_target || '');
+    modalRoot.innerHTML = '<div class="modal-bg" id="modalBg"><div class="modal prep-modal" role="dialog" aria-label="Log prep"><h3>' + escapeHtml(ds === state.today ? 'Close out today' : prettyDate(ds)) + '</h3>' +
+      '<p>' + escapeHtml(r.cfa_target) + '</p>' +
+      (exam ? '<label class="wk-pri-row opt-row"><input type="checkbox" id="plSat"' + (L.sat ? ' checked' : '') + '> <span>I sat the exam</span></label>' : '') +
+      '<div class="field-row"><div><span class="field-label">CFA hours (plan ' + r.cfa_hours + ')</span><input type="number" inputmode="decimal" step="0.25" min="0" max="16" id="plH" value="' + (L.cfaH != null ? L.cfaH : '') + '"></div>' +
+      '<div><span class="field-label">Questions done (plan ' + r.questions + ')</span><input type="number" inputmode="numeric" min="0" max="400" id="plQ" value="' + (L.qs != null ? L.qs : '') + '"></div>' +
+      '<div><span class="field-label">Right first time</span><input type="number" inputmode="numeric" min="0" max="400" id="plC" value="' + (L.correct != null ? L.correct : '') + '"></div></div>' +
+      ((r.readings || []).length ? '<span class="field-label">Readings finished</span><div class="hb-pick">' + r.readings.map(function(x){ return '<button type="button" data-pl-rd="' + escapeHtml(x) + '" class="' + (L.readings.indexOf(x) >= 0 ? 'on' : '') + '">' + escapeHtml(x) + '</button>'; }).join('') + '</div>' : '') +
+      '<label class="wk-pri-row opt-row"><input type="checkbox" id="plErr"' + (L.errLog ? ' checked' : '') + '> <span>Misses written in the error log</span></label>' +
+      (r.ml_target || mlFloor ? '<div class="field-row"><div><span class="field-label">ML minutes' + (r.ml_hours ? ' (plan ' + Math.round(r.ml_hours * 60) + ')' : '') + '</span><input type="number" inputmode="numeric" min="0" max="600" id="plMl" value="' + (L.mlMin != null ? L.mlMin : '') + '"></div></div>' +
+        '<label class="wk-pri-row opt-row"><input type="checkbox" id="plMlItem"' + (L.mlItem ? ' checked' : '') + '> <span>' + escapeHtml(r.ml_target ? 'Done: ' + r.ml_target : 'ML lesson check done') + '</span></label>' : '') +
+      (r.ml_output ? '<label class="wk-pri-row opt-row"><input type="checkbox" id="plMlOut"' + (L.mlOut ? ' checked' : '') + '> <span>Weekly ML output finished</span></label>' : '') +
+      (test ? '<div class="field-row"><div><span class="field-label">Test score %</span><input type="number" inputmode="numeric" min="0" max="100" id="plTest" value="' + (L.testPct != null ? L.testPct : '') + '"></div></div>' : '') +
+      (mock ? '<div class="field-row"><div><span class="field-label">Mock score % (target ' + (r.mock_target_pct || 70) + ')</span><input type="number" inputmode="numeric" min="0" max="100" id="plMock" value="' + (L.mockPct != null ? L.mockPct : '') + '"></div></div>' : '') +
+      (ms ? '<label class="wk-pri-row opt-row"><input type="checkbox" id="plMs"' + (L.milestone ? ' checked' : '') + '> <span>Milestone met: ' + escapeHtml(prepCp(r).filter(function(x){ return x[0] === 'ms'; }).map(function(x){ return x[1]; }).join(', ')) + '</span></label>' : '') +
+      (isSun ? '<label class="wk-pri-row opt-row"><input type="checkbox" id="plMoved"' + ((p.bosses[ds] || {}).moved ? ' checked' : '') + '> <span>One reading moved to the catch-up slot</span></label>' : '') +
+      '<p class="ai-note">Floor: ' + escapeHtml(r.minimum_target) + '. Full means the floor plus 80% of the CFA hours.</p>' +
+      '<div class="row-btns">' + (p.log[ds] ? '<button class="btn ghost small" id="plClear">Clear</button>' : '') + '<button class="btn ghost small" id="plCancel">Cancel</button><button class="btn small" id="plSave">Save</button></div></div></div>';
+    var picked = L.readings.slice();
+    var close = function(){ modalRoot.innerHTML = ''; };
+    modalRoot.querySelectorAll('[data-pl-rd]').forEach(function(b){ b.onclick = function(){ var x = b.dataset.plRd, i = picked.indexOf(x); if (i >= 0) picked.splice(i, 1); else picked.push(x); b.classList.toggle('on', i < 0); }; });
+    document.getElementById('modalBg').addEventListener('click', function(e){ if (e.target.id === 'modalBg') close(); });
+    document.getElementById('plCancel').onclick = close;
+    var clr = document.getElementById('plClear'); if (clr) clr.onclick = function(){ delete p.log[ds]; savePrep(); close(); render(); prepSheetPush(); toast('Log cleared'); };
+    var chk = function(id){ var el = document.getElementById(id); return !!(el && el.checked); };
+    document.getElementById('plSave').onclick = function(){
+      var before = prepCalc(), beforeRank = before ? before.rank.name : '', beforeBoss = before && before.bosses[ds];
+      var q = prepNum('plQ'), cc = prepNum('plC');
+      if (q != null && cc != null && cc > q){ toast('Right first time cannot be more than questions done'); return; }
+      var rec = { cfaH: prepNum('plH') || 0, qs: q || 0, correct: cc || 0, readings: picked, errLog: chk('plErr'),
+        mlMin: prepNum('plMl') || 0, mlItem: chk('plMlItem'), mlOut: chk('plMlOut'), testPct: prepNum('plTest'), mockPct: prepNum('plMock'),
+        milestone: chk('plMs'), sat: chk('plSat'), at: new Date().toISOString() };
+      p.log[ds] = rec;
+      if (isSun){ p.bosses[ds] = Object.assign({}, p.bosses[ds] || {}, { moved: chk('plMoved') }); }
+      prepToCfaPack(ds, r, rec);
+      savePrep();
+      var after = prepCalc(), day = after && after.days[ds];
+      if (ds === state.today){
+        var changed = false;
+        (state.day.tasks || []).forEach(function(t){
+          if (t.id === 'prep-cfa-' + ds && !t.completed && day && day.mark === 'Full'){ t.completed = true; t.completedAt = new Date().toISOString(); changed = true; }
+          if (t.id === 'prep-ml-' + ds && !t.completed && (rec.mlItem || rec.mlMin >= 0.8 * (r.ml_hours || 0) * 60) && (rec.mlMin > 0 || rec.mlItem)){ t.completed = true; t.completedAt = new Date().toISOString(); changed = true; }
+        });
+        if (changed){ saveDay(); syncTodaySummary(); saveSummary(); }
+      }
+      close(); render(); prepSheetPush();
+      if (day) toast((day.mark === 'Pending' ? 'Saved. Below the floor so far' : day.mark + ' day') + ' · ' + (day.xp >= 0 ? '+' : '') + day.xp + ' xp');
+      var boss = after && after.bosses[ds];
+      if (after && after.rank.name !== beforeRank && Math.max(0, after.total) > Math.max(0, before ? before.total : 0)) setTimeout(function(){ celebrate('Rank up', 'You are now ' + after.rank.name + '.', { icon:'🏅' }); }, 400);
+      else if (boss && (!beforeBoss || beforeBoss.passes !== boss.passes)) setTimeout(function(){ celebrate(boss.passes >= 4 ? 'Weekly boss cleared' : 'Weekly boss lost', boss.passes + ' of 5 checks. ' + (boss.xp >= 0 ? '+' : '') + boss.xp + ' xp', { icon: boss.passes >= 4 ? '🏆' : '⚔️' }); }, 400);
+      else if (day && day.mark === 'Full' && day.streak && [7, 14, 21, 50, 100].indexOf(day.streak) >= 0 && ds === state.today) setTimeout(function(){ celebrate(day.streak + '-day prep streak', 'Multiplier ×' + day.mult + (day.shields ? ' · ' + day.shields + ' shield' + (day.shields === 1 ? '' : 's') : ''), { icon:'🔥' }); }, 400);
+    };
+  }
+  // Questions logged here also count in the Learn tab's CFA pack, as one entry per day
+  function prepToCfaPack(ds, r, rec){
+    try{
+      var topic = (r.topic_ids || [])[0];
+      if (!topic) return;
+      var t = cfaTopic(topic);
+      t.qs = (t.qs || []).filter(function(q){ return !(q.src === 'prep' && q.date === ds); });
+      if (rec.qs > 0) t.qs.push({ date:ds, n:rec.qs, c:Math.min(rec.correct, rec.qs), src:'prep' });
+      if (t.status === 'not' && (rec.readings || []).length) t.status = 'reading';
+      saveCfa();
+    }catch(e){}
+  }
+  function prepBlocks(r){
+    var out = [], dt = r.day_type, wd = new Date(r.date + 'T12:00:00').getDay();
+    var add = function(start, mins, title){ if (mins > 0) out.push({ start:start, mins:Math.round(mins), title:title }); };
+    var cfaT = 'CFA · ' + r.cfa_target, mlT = 'ML · ' + (r.ml_target || '');
+    if (dt === 'exam'){ add('09:00', 360, 'CFA Level I exam'); return out; }
+    if (dt === 'study'){
+      var h = r.cfa_hours * 60; add('10:15', Math.min(180, h), cfaT + ' (reading)'); add('14:15', Math.min(180, h - 180), cfaT + ' (questions)');
+      if (h > 360) add('17:15', h - 360, cfaT);
+      add('18:00', r.ml_hours * 60, mlT); add('21:45', 15, 'Recap out loud, then close out');
+    } else if (dt === 'floor_day' || dt === 'travel'){
+      add('12:00', 45, 'Floor · ' + r.minimum_target);
+      if ((r.checkpoints || []).indexOf('weekly_boss') >= 0) add('19:00', 30, 'Weekly boss: Sunday review');
+    } else if (dt === 'workday'){
+      if (r.ml_hours > 0){ add('20:00', r.cfa_hours * 60, cfaT); add('21:45', r.ml_hours * 60, mlT); }
+      else add('20:30', r.cfa_hours * 60, cfaT);
+    } else if (dt === 'weekend'){
+      add('09:00', r.cfa_hours * 60, cfaT);
+      if (wd === 6) add('16:00', r.ml_hours * 60, mlT);
+      else { if (r.phase === 'work_first_pass') add('15:00', 120, 'Catch-up slot'); add('17:30', r.ml_hours * 60, mlT); add('19:00', 30, 'Weekly boss: Sunday review'); }
+    } else if (dt === 'leave'){ add('10:00', r.cfa_hours * 60, cfaT); }
+    return out;
+  }
+  function prepIcs(){
+    var p = prep(), from = state.today, until = addDays(state.today, 13), ev = [];
+    p.plan.days.forEach(function(r){
+      if (r.date < from || r.date > until) return;
+      prepBlocks(r).forEach(function(b, i){
+        var m = hmToMin(b.start), e = m + b.mins, eh = pad(Math.floor(e / 60) % 24) + ':' + pad(e % 60);
+        ev.push({ uid:'prep-' + r.date + '-' + i, start: icsStamp(r.date, b.start), end: icsStamp(e >= 1440 ? addDays(r.date, 1) : r.date, eh), title: b.title.slice(0, 120), alarm:5 });
+      });
+    });
+    if (!ev.length){ toast('No study blocks in the next 14 days'); return; }
+    downloadIcs('compound-prep-' + from + '.ics', ev);
+    toast(ev.length + ' study blocks ready to add to your calendar');
+  }
+  function prepRulesModal(){
+    var R = PrepEngine.rules(prep().plan), modalRoot = document.getElementById('modalRoot'), ranks = (prep().plan.meta && prep().plan.meta.ranks) || [];
+    var row = function(a, b){ return '<tr><td>' + a + '</td><td>' + b + '</td></tr>'; };
+    modalRoot.innerHTML = '<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-label="How XP works"><h3>How XP works</h3>' +
+      '<table class="prep-tbl">' + row('CFA hour', R.per_cfa_hour) + row('New reading', R.per_new_reading) + row('Question', R.per_question) +
+      row('Accuracy at the bar / 80%+ (15+ questions)', '+' + R.accuracy_bonus.at_bar + ' / +' + R.accuracy_bonus.at_80) + row('ML hour, ML item', R.per_ml_hour + ', +' + R.ml_item) +
+      row('Weekly ML output / GitHub piece', '+' + R.ml_weekly_output + ' / +' + R.ml_portfolio_piece) + row('Full / Floor / Missed', '+' + R.day_mark.Full + ' / +' + R.day_mark.Floor + ' / ' + R.day_mark.Missed) +
+      row('Topic test / 70%+', '+' + R.topic_test.done + ' / +' + R.topic_test.pass_70) + row('Mock / at target', '+' + R.mock.done + ' / +' + R.mock.hit_target) +
+      row('Second missed day in a row', R.second_miss_in_a_row) + row('Full day after a miss', '+' + R.comeback_bonus) + '</table>' +
+      '<p>Streak: Full or Floor keeps it. ×1.1 from 7 days, ×1.2 from 21, ×1.3 from 50. A shield every 14 kept days (2 at most) saves the streak on one missed day.</p>' +
+      '<p>Ranks: ' + ranks.map(function(x){ return escapeHtml(x.name) + ' ' + x.xp.toLocaleString(); }).join(' · ') + '</p>' +
+      '<p>XP measures the work kept. Mock scores are the test of readiness.</p>' +
+      '<div class="row-btns"><button class="btn small" id="prClose">Close</button></div></div></div>';
+    var close = function(){ modalRoot.innerHTML = ''; };
+    document.getElementById('prClose').onclick = close;
+    document.getElementById('modalBg').addEventListener('click', function(e){ if (e.target.id === 'modalBg') close(); });
+  }
+  async function prepStart(plan, source){
+    var err = PrepEngine.validate(plan);
+    if (err){ toast(err); return; }
+    var p = prep();
+    await takeSnapshot('before prep plan');
+    p.plan = plan; p.planId = (plan.meta && plan.meta.id) || source; p.importedAt = new Date().toISOString(); p.on = true;
+    if (!p.startedOn){ var first = plan.days[0].date; p.startedOn = state.today > first ? state.today : first; }
+    await savePrep();
+    ensurePrepTasks(); render();
+    toast('Prep plan loaded: ' + plan.days.length + ' days');
+  }
+  /* ---------------- Prep → Google Sheet (free Apps Script web app) ---------------- */
+  var PREP_SHEET_COLS = ['date','week','phase','day_type','cfa_target','cfa_hours_target','cfa_hours','questions_target','questions','correct_first_time','accuracy_pct','readings_planned','readings_done','ml_target','ml_minutes','ml_item_done','ml_output_done','minimum_target','minimum_met','mark','test_pct','mock_pct','mock_target_pct','xp_day','streak','shields','total_xp','rank','par_xp','vs_par','boss_checks_passed','boss_xp','boss_flags','updated_at'];
+  function prepSheetRow(ds, c){
+    var p = prep(), r = prepRow(ds), L = p.log[ds] || {}, rec = c.days[ds] || {}, b = c.bosses[ds];
+    var R = p.plan.days, frac = (p.plan.meta && p.plan.meta.par_fraction) || 0.8, par = 0;
+    R.forEach(function(x){ if (x.date >= c.start && x.date <= ds) par += x.xp_available * frac; });
+    var rk = PrepEngine.rankFor(p.plan, Math.max(0, rec.cum || 0));
+    return { date:ds, week:r.week, phase:r.phase, day_type:r.day_type, cfa_target:r.cfa_target, cfa_hours_target:r.cfa_hours, cfa_hours:L.cfaH || 0,
+      questions_target:r.questions, questions:L.qs || 0, correct_first_time:L.correct || 0, accuracy_pct: L.qs ? Math.round(L.correct / L.qs * 1000) / 10 : '',
+      readings_planned:(r.readings || []).join('; '), readings_done:(L.readings || []).join('; '), ml_target:r.ml_target || '', ml_minutes:L.mlMin || 0,
+      ml_item_done:!!L.mlItem, ml_output_done:!!L.mlOut, minimum_target:r.minimum_target, minimum_met: rec.mark === 'Full' || rec.mark === 'Floor', mark:rec.mark || '',
+      test_pct: L.testPct == null ? '' : L.testPct, mock_pct: L.mockPct == null ? '' : L.mockPct, mock_target_pct: r.mock_target_pct == null ? '' : r.mock_target_pct,
+      xp_day: rec.xp || 0, streak: rec.streak || 0, shields: rec.shields || 0, total_xp: rec.cum || 0, rank: rk.name, par_xp: Math.round(par), vs_par: Math.round(Math.max(0, rec.cum || 0) - par),
+      boss_checks_passed: b ? b.passes : '', boss_xp: b ? b.xp : '', boss_flags: b ? b.flags.join(' ') : '', updated_at: L.at || new Date().toISOString() };
+  }
+  function prepHash(o){ var s = JSON.stringify(o), h = 0; for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+  var prepSheetTimer = null, prepSheetBusy = false;
+  function prepSheetPush(force){
+    clearTimeout(prepSheetTimer);
+    prepSheetTimer = setTimeout(function(){ prepSheetSend(force); }, force ? 0 : 1500);
+  }
+  async function prepSheetSend(force){
+    var p = prep();
+    if (!prepOn() || !p.sheet || !p.sheet.url || prepSheetBusy) return { ok:false, why:'off' };
+    var c = prepCalc(); if (!c) return { ok:false, why:'no plan' };
+    var rows = [], hashes = {};
+    Object.keys(c.days).sort().forEach(function(ds){
+      if (ds > state.today) return;
+      if (!force && ds < addDays(state.today, -21)) return;
+      var row = prepSheetRow(ds, c), h = prepHash(Object.assign({}, row, { updated_at:'' }));
+      if (force || p.sheetSent[ds] !== h){ rows.push(row); hashes[ds] = h; }
+    });
+    if (!rows.length) return { ok:true, n:0 };
+    prepSheetBusy = true;
+    var body = JSON.stringify({ secret:p.sheet.secret, sheet:'Log', columns:PREP_SHEET_COLS, rows:rows });
+    var ok = false, msg = '';
+    try{
+      var res = await fetch(p.sheet.url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:body, redirect:'follow' });
+      var j = null; try{ j = await res.json(); }catch(e){}
+      if (j && j.ok) ok = true; else msg = (j && j.error) || ('HTTP ' + res.status);
+    }catch(e){
+      // Some browsers block reading the reply; send once more without reading it
+      try{ await fetch(p.sheet.url, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:body }); ok = true; msg = ''; }
+      catch(e2){ msg = navigator.onLine === false ? 'offline' : 'could not reach the sheet'; }
+    }
+    prepSheetBusy = false;
+    if (ok){ Object.keys(hashes).forEach(function(ds){ p.sheetSent[ds] = hashes[ds]; }); p.sheet.lastOk = new Date().toISOString(); delete p.sheet.lastError; }
+    else if (msg !== 'offline') p.sheet.lastError = msg;
+    await safeSet('meta:prep', p);
+    return { ok:ok, n:rows.length, msg:msg };
+  }
+  function prepSheetScript(secret){
+    return [
+      '// Compound Prep → Google Sheet. Paste into Extensions → Apps Script of the sheet "' + PREP_SHEET_NAME + '".',
+      '// Free: runs on your own Google account. Writes only rows that carry this key.',
+      "var SECRET = '" + secret + "';",
+      'function doPost(e){',
+      '  var lock = LockService.getScriptLock();',
+      '  try{',
+      '    lock.waitLock(20000);',
+      '    var body = JSON.parse(e.postData.contents);',
+      "    if (body.secret !== SECRET) return out_({ ok:false, error:'wrong key' });",
+      '    var ss = SpreadsheetApp.getActiveSpreadsheet();',
+      "    var sh = ss.getSheetByName(body.sheet || 'Log') || ss.insertSheet(body.sheet || 'Log');",
+      "    sh.getRange('A:A').setNumberFormat('@');",
+      '    var cols = body.columns || [];',
+      '    if (sh.getLastRow() === 0){ sh.appendRow(cols); sh.setFrozenRows(1); }',
+      '    var header = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getValues()[0];',
+      '    cols.forEach(function(c){ if (header.indexOf(c) < 0){ header.push(c); sh.getRange(1, header.length).setValue(c); } });',
+      '    var n = sh.getLastRow() - 1;',
+      '    var dates = n > 0 ? sh.getRange(2, 1, n, 1).getDisplayValues().map(function(r){ return r[0]; }) : [];',
+      '    (body.rows || []).forEach(function(r){',
+      "      var row = header.map(function(h){ return r[h] == null ? '' : r[h]; });",
+      '      var i = dates.indexOf(String(r.date));',
+      '      if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]);',
+      '      else { sh.appendRow(row); dates.push(String(r.date)); }',
+      '    });',
+      '    return out_({ ok:true, n:(body.rows || []).length });',
+      '  }catch(err){ return out_({ ok:false, error:String(err) }); }',
+      '  finally{ try{ lock.releaseLock(); }catch(e){} }',
+      '}',
+      "function doGet(){ return out_({ ok:true, app:'compound-prep' }); }",
+      'function out_(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }'
+    ].join('\n');
+  }
+  function openPrepSheet(){
+    var p = prep(), modalRoot = document.getElementById('modalRoot');
+    if (!p.sheet.secret){ p.sheet.secret = (uid() + uid() + uid()).replace(/[^a-z0-9]/gi, '').slice(0, 32); safeSet('meta:prep', p); }
+    var script = prepSheetScript(p.sheet.secret);
+    modalRoot.innerHTML = '<div class="modal-bg" id="modalBg"><div class="modal prep-modal" role="dialog" aria-label="Google Sheet sync"><h3>Google Sheet sync</h3>' +
+      '<p>Each day\'s log goes to a Google Sheet in your own Drive, through a free script on your Google account. Do this once, on a computer:</p>' +
+      '<ol class="prep-steps"><li>Open <b>sheets.new</b> and name the sheet <b>' + PREP_SHEET_NAME + '</b>.</li>' +
+      '<li>In the sheet, open <b>Extensions → Apps Script</b>, delete what is there, paste the script below and save.</li>' +
+      '<li><b>Deploy → New deployment</b>, type <b>Web app</b>. Execute as: <b>Me</b>. Who has access: <b>Anyone</b>. Deploy, then allow access with your Google account (Google shows a warning for your own unverified script: <b>Advanced → Go to …</b>).</li>' +
+      '<li>Copy the <b>Web app URL</b> (it ends in /exec), paste it here, then Save and Send all.</li></ol>' +
+      '<p class="ai-note">"Anyone" lets Compound post without a Google sign-in. The script only writes rows that carry your private key, which is inside the script.</p>' +
+      '<textarea class="prep-script" id="psScript" readonly rows="6">' + escapeHtml(script) + '</textarea>' +
+      '<div class="row-btns" style="justify-content:flex-start;"><button class="btn ghost small" id="psCopy">Copy script</button></div>' +
+      '<span class="field-label">Web app URL</span><input type="url" id="psUrl" placeholder="https://script.google.com/macros/s/…/exec" value="' + escapeHtml(p.sheet.url || '') + '" style="width:100%;">' +
+      '<p class="ai-note" id="psStatus">' + (p.sheet.lastOk ? 'Last sent ' + escapeHtml(relativeTime(p.sheet.lastOk)) + '.' : '') + (p.sheet.lastError ? ' Last error: ' + escapeHtml(p.sheet.lastError) : '') + '</p>' +
+      '<div class="row-btns">' + (p.sheet.url ? '<button class="btn ghost small" id="psOff">Stop syncing</button>' : '') + '<button class="btn ghost small" id="psCancel">Close</button><button class="btn small" id="psSave">Save and send all</button></div></div></div>';
+    var close = function(){ modalRoot.innerHTML = ''; };
+    document.getElementById('modalBg').addEventListener('click', function(e){ if (e.target.id === 'modalBg') close(); });
+    document.getElementById('psCancel').onclick = close;
+    document.getElementById('psCopy').onclick = function(){
+      var ta = document.getElementById('psScript');
+      var done = function(){ toast('Script copied'); };
+      try{ navigator.clipboard.writeText(script).then(done, function(){ ta.select(); document.execCommand('copy'); done(); }); }catch(e){ ta.select(); try{ document.execCommand('copy'); done(); }catch(e2){} }
+    };
+    var off = document.getElementById('psOff'); if (off) off.onclick = function(){ p.sheet.url = ''; p.sheetSent = {}; savePrep(); close(); render(); toast('Sheet sync off'); };
+    document.getElementById('psSave').onclick = async function(){
+      var url = (document.getElementById('psUrl').value || '').trim();
+      if (!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)){ toast('Paste the Web app URL from Apps Script (https://script.google.com/…/exec)'); return; }
+      p.sheet.url = url; await savePrep();
+      var st = document.getElementById('psStatus'); if (st) st.textContent = 'Sending…';
+      var res = await prepSheetSend(true);
+      if (st) st.textContent = res.ok ? 'Sent ' + res.n + ' day' + (res.n === 1 ? '' : 's') + '. Check the Log tab in the sheet.' : 'Could not send: ' + (res.msg || res.why);
+      render();
+    };
+  }
+  function bindPrep(){
+    root.querySelectorAll('[data-prep-log]').forEach(function(b){ b.onclick = function(){ openPrepLog(b.dataset.prepLog); }; });
+    root.querySelectorAll('[data-prep-go]').forEach(function(b){ b.onclick = function(){ state.activeTab = 'prep'; state.prepDay = null; render(); window.scrollTo(0, 0); }; });
+    root.querySelectorAll('[data-prep-day]').forEach(function(b){ b.onclick = function(){
+      var p = prep(), cur = state.prepDay && prepRow(state.prepDay) ? state.prepDay : (prepRow(state.today) ? state.today : p.plan.days[0].date), n = addDays(cur, +b.dataset.prepDay);
+      if (prepRow(n)){ state.prepDay = n; render(); }
+    }; });
+    var ld = root.querySelector('[data-prep-load]');
+    if (ld) ld.onclick = async function(){
+      ld.disabled = true;
+      try{ var res = await fetch(PREP_PLAN_URL, { cache:'no-cache' }); if (!res.ok) throw new Error('HTTP ' + res.status); await prepStart(await res.json(), 'built-in'); }
+      catch(e){ ld.disabled = false; toast('Could not load the plan. Check the connection and try again.'); }
+    };
+    var fb = root.querySelector('[data-prep-file]'), fi = document.getElementById('prepFile');
+    if (fb && fi){
+      fb.onclick = function(){ fi.click(); };
+      fi.onchange = function(){ var f = fi.files[0]; fi.value = ''; if (!f) return; var rd = new FileReader(); rd.onload = function(){ try{ prepStart(JSON.parse(rd.result), 'file'); }catch(e){ toast('That file is not a plan file'); } }; rd.readAsText(f); };
+    }
+    var sh = root.querySelector('[data-prep-sheet]'); if (sh) sh.onclick = openPrepSheet;
+    var ic = root.querySelector('[data-prep-ics]'); if (ic) ic.onclick = prepIcs;
+    var ru = root.querySelector('[data-prep-rules]'); if (ru) ru.onclick = prepRulesModal;
+    var tt = root.querySelector('[data-prep-today]'); if (tt) tt.onclick = function(){ var p = prep(); p.toToday = p.toToday === false; savePrep(); if (p.toToday){ delete p.added[state.today]; ensurePrepTasks(); } render(); };
+    var of = root.querySelector('[data-prep-off]'); if (of) of.onclick = function(){
+      if (!confirm('Turn off Prep? Your log, XP and the plan are kept, so turning it on again picks up where you left off.')) return;
+      var p = prep(); p.on = false; savePrep(); render(); toast('Prep is off. Your log is kept.');
+    };
+  }
+  function prepReminders(at, now, c){
+    if (!prepOn() || c.prep === false) return;
+    var r = prepRow(state.today); if (!r) return;
+    var pm = hmToMin(prepPlanTime(state.today));
+    if (pm != null){ var w = at(pm) - now; if (w > 0) remTimers.push(setTimeout(function(){ notify('Today\'s prep quest', r.cfa_target.slice(0, 90) + ' · up to ' + r.xp_available + ' xp'); }, w)); }
+    var late = at(23 * 60 + 30) - now;
+    if (late > 0) remTimers.push(setTimeout(function(){
+      var cc = prepCalc(), rec = cc && cc.days[state.today];
+      if (!rec || rec.mark === 'Pending') notify('Prep streak at risk', 'The floor takes about 45 minutes: ' + r.minimum_target.slice(0, 80));
+    }, late));
+  }
+
   /* ---------------- looks and rewards ---------------- */
   var THEMES = [
     { id:'ledger', name:'Ledger', line:'Forest night and paper. Calm, gold stamp when a day is complete.', chrome:'#121a16', sheet:'#fbfbf8', a:'#1f5c4d', b:'#a9822f', meta:'#121a16',
@@ -6591,7 +7273,7 @@
   var THEME_TAGS = { ucl:['flagship','sports'], shonen:['flagship','anime'], cyber:['flagship','futuristic','tech'], ledger:['classic','finance'], matchday:['sports','classic'], terminal:['finance','retro','classic'], manga:['anime','classic'], sakura:['anime','calm','classic'],
     neon:['futuristic','retro'], aurora:['futuristic','calm'], holo:['futuristic'], orbit:['futuristic','tech'],
     portfolio:['tech','finance'], nifty:['finance','tech','retro'], skyward:['anime','calm'], track:['sports'], zen:['calm'], tide:['calm'], blueprint:['tech'], arcade:['retro'] };
-  var PAGES = [['today','Today'],['habits','Habits'],['calendar','Calendar'],['learn','Learn'],['goals','Goals'],['board','Board'],['growth','Growth'],['log','Log'],['history','History']];
+  var PAGES = [['today','Today'],['habits','Habits'],['prep','Prep'],['calendar','Calendar'],['learn','Learn'],['goals','Goals'],['board','Board'],['growth','Growth'],['log','Log'],['history','History']];
 
   // the weekly drop: a new look every Monday, the same on every device that week
   function isoWeek(d){
