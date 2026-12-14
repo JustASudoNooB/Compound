@@ -231,7 +231,7 @@ const LOOSE = new Set(['compound:meta:app', 'compound:meta:brain']);
   shifted.days.forEach(r => { r.date = sh(r.date); });
   const seedP = v61Seed();
   seedP['compound:meta:cfa'] = J({ on: true, examDate: '2027-05-15', topics: {} });
-  seedP['compound:meta:prep'] = J({ on: true, plan: shifted, planId: 'test', importedAt: rel(-3) + 'T08:00:00Z', startedOn: rel(-3), log: { [rel(-3)]: { cfaH: 5, qs: 30, correct: 24, readings: [], errLog: true, mlMin: 60, mlItem: true, at: rel(-3) + 'T21:00:00Z' } }, bosses: {}, added: {}, sheet: { url: '', secret: '' }, sheetSent: {} });
+  seedP['compound:meta:prep'] = J({ on: true, plan: shifted, planId: 'test', importedAt: rel(-3) + 'T08:00:00Z', startedOn: rel(-3), log: Object.fromEntries([-3, -2, -1].map(n => [rel(n), { cfaH: 5, qs: 30, correct: 24, readings: [], errLog: true, mlMin: 60, mlItem: true, at: rel(n) + 'T21:00:00Z' }])), bosses: {}, added: {}, sheet: { url: '', secret: '' }, sheetSent: {} });
   const posts = [];
   const fetchSheet = (url, opts) => { if (/script\.google\.com/.test(String(url))) { posts.push(JSON.parse(opts.body)); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true }) }); } return Promise.reject(new Error('offline')); };
   dom = await boot(seedP, false, fetchSheet); w = dom.window; d = w.document;
