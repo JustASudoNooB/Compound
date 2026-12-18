@@ -207,7 +207,7 @@ const LOOSE = new Set(['compound:meta:app', 'compound:meta:brain']);
   check('Prep tab offers the built-in plan', !!d.querySelector('[data-prep-load]'));
   d.querySelector('[data-prep-load]').click(); await wait(200);
   const pr = JSON.parse(w.localStorage.getItem('compound:meta:prep') || 'null');
-  check('starting the plan saves meta:prep', pr && pr.on === true && pr.plan && pr.plan.days.length === 149 && /^\d{4}-\d{2}-\d{2}$/.test(pr.startedOn || ''));
+  check('starting the plan saves meta:prep', pr && pr.on === true && pr.plan && pr.plan.days.length === 147 && /^\d{4}-\d{2}-\d{2}$/.test(pr.startedOn || ''));
   check('Prep tab shows the rank and the quest', /Rank/.test(d.querySelector('#viewRoot').textContent) && /Candidate/.test(d.querySelector('#viewRoot').textContent));
   snaps = await snapshots(w);
   check('a backup is taken before the plan starts', snaps.some(s => s.reason === 'before prep plan'));
