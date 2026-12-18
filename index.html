@@ -1617,7 +1617,7 @@
 <div class="wrap">
   <main class="sheet" id="viewRoot"><div class="empty">Loading your ledger…</div></main>
   <div class="footbar">
-    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.7 · 14 Dec</span></span>
+    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.8 · 18 Dec</span></span>
     <span>
       <button id="voiceBtn">voice settings</button>
       &nbsp;·&nbsp;
@@ -5022,7 +5022,7 @@
           into an on-device backup (IndexedDB), plus one copy a day.
        3. A key that cannot be read is set aside, never overwritten blindly.
        4. Reset and restore take a backup first, so both can be undone. */
-  var APP_VERSION = '7.7';
+  var APP_VERSION = '7.8';
   var DATA_VERSION = 2;          // bump only with a migration below
   var BK_DB = 'compound-backups', BK_STORE = 'snaps', BK_KEEP_DAILY = 14, BK_KEEP_OTHER = 12;
   var MIGRATIONS = {
@@ -6769,6 +6769,7 @@
   })();
   /* PREP-ENGINE END */
   var PREP_PLAN_URL = './plans/cfa-l1-may-2027.json';
+  var PREP_BUILTIN = { id:'cfa-l1-may-2027-fast', rev:2 };   // rev 2: Day 1 moved from 17 Dec to 19 Dec
   var PREP_SHEET_NAME = 'Compound Prep Log';
   var prepMemo = { v:-1, today:null, out:null }, prepVer = 0;
   function prep(){
@@ -6857,7 +6858,7 @@
     var p = prep();
     if (!prepOn()){
       return '<h2 class="section-title">Prep</h2><p class="section-sub">A day-by-day quest for CFA Level I and ML: today\'s targets, XP for the work you log, a streak the bad-day floor keeps alive, ranks, and a weekly boss on Sunday.</p>' +
-        '<div class="prep-card"><b>CFA Level I, May 2027 fast track</b><p class="hb-stat">17 Dec 2026 to 14 May 2027. First pass by 14 Mar, six mocks, an ML track for risk modelling. 42,657 XP on offer.</p>' +
+        '<div class="prep-card"><b>CFA Level I, May 2027 fast track</b><p class="hb-stat">19 Dec 2026 to 14 May 2027. First pass by 14 Mar, six mocks, an ML track for risk modelling. 42,342 XP on offer.</p>' +
         '<div class="row-btns" style="justify-content:flex-start;"><button class="btn" data-prep-load>Start this plan</button><button class="btn ghost small" data-prep-file>Import a plan file</button></div></div>' +
         '<input type="file" id="prepFile" accept="application/json,.json" style="display:none">';
     }
@@ -7033,6 +7034,32 @@
     await savePrep();
     ensurePrepTasks(); render();
     toast('Prep plan loaded: ' + plan.days.length + ' days');
+  }
+  // A newer copy of the built-in plan (same id, higher revision) replaces the stored plan.
+  // The log, boss notes, sheet settings and start date all stay; scores are worked out again from the log.
+  async function prepAutoUpdate(){
+    var p = prep();
+    if (!p.plan || !Array.isArray(p.plan.days) || p.planId !== PREP_BUILTIN.id) return false;
+    var have = (p.plan.meta && p.plan.meta.revision) || 1;
+    if (have >= PREP_BUILTIN.rev) return false;
+    var plan;
+    try{ var res = await fetch(PREP_PLAN_URL, { cache:'no-cache' }); if (!res.ok) return false; plan = await res.json(); }catch(e){ return false; }
+    if (PrepEngine.validate(plan) || !plan.meta || plan.meta.id !== PREP_BUILTIN.id || (plan.meta.revision || 1) <= have) return false;
+    try{ await takeSnapshot('before prep plan update'); }catch(e){}
+    p = prep();
+    p.plan = plan; p.importedAt = new Date().toISOString();
+    await savePrep();
+    // today's prep items on Today come from the old plan: take off the unticked ones and add today's again
+    var ds = state.today, ids = ['prep-cfa-' + ds, 'prep-ml-' + ds];
+    if (state.day && Array.isArray(state.day.tasks)){
+      var n = state.day.tasks.length;
+      state.day.tasks = state.day.tasks.filter(function(t){ return !(t.src === 'prep' && !t.completed && ids.indexOf(t.id) >= 0); });
+      if (state.day.tasks.length !== n){ saveDay(); syncTodaySummary(); saveSummary(); }
+      if (!state.day.tasks.some(function(t){ return ids.indexOf(t.id) >= 0; })){ delete p.added[ds]; await savePrep(); }
+    }
+    ensurePrepTasks(); render();
+    toast('Prep plan updated: Day 1 is now ' + prettyDate(plan.days[0].date) + '. Your log is kept.');
+    return true;
   }
   /* ---------------- Prep → Google Sheet (free Apps Script web app) ---------------- */
   var PREP_SHEET_COLS = ['date','week','phase','day_type','cfa_target','cfa_hours_target','cfa_hours','questions_target','questions','correct_first_time','accuracy_pct','readings_planned','readings_done','ml_target','ml_minutes','ml_item_done','ml_output_done','minimum_target','minimum_met','mark','test_pct','mock_pct','mock_target_pct','xp_day','streak','shields','total_xp','rank','par_xp','vs_par','boss_checks_passed','boss_xp','boss_flags','updated_at'];
@@ -7954,6 +7981,7 @@
     trainBrain();
     rememberLevel();
     render();
+    prepAutoUpdate().catch(function(){});
     updateBackupLabel();
     renderSyncLabel();
     renderInstallLink();

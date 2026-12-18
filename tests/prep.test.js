@@ -12,7 +12,9 @@ const days = plan.days, byDate = Object.fromEntries(days.map(r => [r.date, r]));
 
 console.log('--- plan file');
 check('plan validates', E.validate(plan) === null, E.validate(plan));
-check('149 days from 17 Dec 2026 to 14 May 2027', days.length === 149 && days[0].date === '2026-12-17' && days[days.length - 1].date === '2027-05-14');
+check('147 days from Sat 19 Dec 2026 to the exam on 14 May 2027', days.length === 147 && days[0].date === '2026-12-19' && days[days.length - 1].date === '2027-05-14');
+check('plan is revision 2 of the built-in plan', plan.meta.id === 'cfa-l1-may-2027-fast' && plan.meta.revision === 2 && new RegExp("PREP_BUILTIN = \\{ id:'" + plan.meta.id + "', rev:" + plan.meta.revision + ' \\}').test(html));
+check('first pass and mocks keep their dates', days.find(r => r.checkpoints.includes('milestone:first_pass_done')).date === '2027-03-14' && days.filter(r => r.checkpoints.some(c => c.startsWith('mock:'))).map(r => r.date).join() === '2027-03-20,2027-04-03,2027-04-17,2027-04-24,2027-05-01,2027-05-08');
 check('dates are in order with no gaps', days.every((r, i) => i === 0 || r.date === E.addD(days[i - 1].date, 1)));
 check('xp on offer matches the meta total', days.reduce((s, r) => s + r.xp_available, 0) === plan.meta.total_xp_available, plan.meta.total_xp_available);
 check('every Sunday holds a weekly boss', days.filter(r => new Date(r.date + 'T12:00:00Z').getUTCDay() === 0).every(r => r.checkpoints.includes('weekly_boss')));
@@ -21,14 +23,14 @@ check('plan file holds nothing personal', !/ubs|raipur/i.test(JSON.stringify(pla
 check('bad files are refused', E.validate({}) && E.validate({ days: [{ date: 'x' }] }) && E.validate({ meta: { version: 2 }, days: [{ date: '2027-01-01', xp_available: 1 }] }));
 
 console.log('--- one day');
-const prep = log => ({ on: true, plan, log: log || {}, bosses: {}, startedOn: '2026-12-17' });
-const d1 = '2026-12-17', d2 = '2026-12-18', d3 = '2026-12-19';
+const prep = log => ({ on: true, plan, log: log || {}, bosses: {}, startedOn: days[0].date });
+const d1 = days[0].date, d2 = days[1].date, d3 = days[2].date;
 let c = E.compute(prep(), d1);
 check('empty today is pending, not missed', c.days[d1].mark === 'Pending' && c.total === 0, c.days[d1].mark + ' ' + c.total);
-const full = { cfaH: 5, qs: 30, correct: 22, readings: byDate[d1].readings.slice(), errLog: true, mlMin: 90, mlItem: true };
+const full = { cfaH: byDate[d1].cfa_hours, qs: 30, correct: 22, readings: byDate[d1].readings.slice(), errLog: true, mlMin: 90, mlItem: true };
 c = E.compute(prep({ [d1]: full }), d1);
 check('a full day is marked Full', c.days[d1].mark === 'Full', c.days[d1].mark);
-check('a full day scores work, accuracy, ML and the mark', c.days[d1].xp === 50 + 30 * byDate[d1].readings.length + 30 + 20 + 35 + 50, c.days[d1].xp);
+check('a full day scores work, accuracy, ML and the mark', c.days[d1].xp === 10 * byDate[d1].cfa_hours + 30 * byDate[d1].readings.length + 30 + 20 + 35 + 50, c.days[d1].xp);
 check('the streak starts at 1', c.streak === 1);
 c = E.compute(prep({ [d1]: full }), d2);
 check('par counts up to yesterday at 80%', c.par === Math.round(byDate[d1].xp_available * 0.8), c.par);
@@ -79,7 +81,8 @@ check('the exam day counts when sat', E.markOf(byDate[ex], { sat: true }) === 'F
 console.log('--- ranks');
 check('rank at 0 is Candidate', E.rankFor(plan, 0).name === 'Candidate');
 check('rank at 37,500 is the top', E.rankFor(plan, 37500).name === plan.meta.ranks[plan.meta.ranks.length - 1].name && E.rankFor(plan, 37500).next === null);
-check('rank progress is a percentage', E.rankFor(plan, 3000).pct === 50, E.rankFor(plan, 3000).pct);
+const mid = (plan.meta.ranks[1].xp + plan.meta.ranks[2].xp) / 2;
+check('rank progress is a percentage', E.rankFor(plan, mid).pct === 50, E.rankFor(plan, mid).pct);
 
 console.log(fails ? fails + ' FAILURES' : 'ALL PASSED');
 process.exit(fails ? 1 : 0);
