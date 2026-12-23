@@ -12,9 +12,11 @@ const days = plan.days, byDate = Object.fromEntries(days.map(r => [r.date, r]));
 
 console.log('--- plan file');
 check('plan validates', E.validate(plan) === null, E.validate(plan));
-check('147 days from Sat 19 Dec 2026 to the exam on 14 May 2027', days.length === 147 && days[0].date === '2026-12-19' && days[days.length - 1].date === '2027-05-14');
-check('plan is revision 2 of the built-in plan', plan.meta.id === 'cfa-l1-may-2027-fast' && plan.meta.revision === 2 && new RegExp("PREP_BUILTIN = \\{ id:'" + plan.meta.id + "', rev:" + plan.meta.revision + ' \\}').test(html));
+check('143 days from Wed 23 Dec 2026 to the exam on 14 May 2027', days.length === 143 && days[0].date === '2026-12-23' && days[days.length - 1].date === '2027-05-14');
+check('plan is revision 3 of the built-in plan', plan.meta.id === 'cfa-l1-may-2027-fast' && plan.meta.revision === 3 && new RegExp("PREP_BUILTIN = \\{ id:'" + plan.meta.id + "', rev:" + plan.meta.revision + ' \\}').test(html));
 check('first pass and mocks keep their dates', days.find(r => r.checkpoints.includes('milestone:first_pass_done')).date === '2027-03-14' && days.filter(r => r.checkpoints.some(c => c.startsWith('mock:'))).map(r => r.date).join() === '2027-03-20,2027-04-03,2027-04-17,2027-04-24,2027-05-01,2027-05-08');
+check('every day but the exam has a speaking block', days.every(r => r.date === '2027-05-14' ? !r.comm_target : (r.comm_target && r.comm_minutes > 0)));
+check('every reading of the old plan is still in it', days.flatMap(r => r.readings).length === 90 && new Set(days.flatMap(r => r.readings)).size === 90);
 check('dates are in order with no gaps', days.every((r, i) => i === 0 || r.date === E.addD(days[i - 1].date, 1)));
 check('xp on offer matches the meta total', days.reduce((s, r) => s + r.xp_available, 0) === plan.meta.total_xp_available, plan.meta.total_xp_available);
 check('every Sunday holds a weekly boss', days.filter(r => new Date(r.date + 'T12:00:00Z').getUTCDay() === 0).every(r => r.checkpoints.includes('weekly_boss')));
@@ -32,6 +34,9 @@ c = E.compute(prep({ [d1]: full }), d1);
 check('a full day is marked Full', c.days[d1].mark === 'Full', c.days[d1].mark);
 check('a full day scores work, accuracy, ML and the mark', c.days[d1].xp === 10 * byDate[d1].cfa_hours + 30 * byDate[d1].readings.length + 30 + 20 + 35 + 50, c.days[d1].xp);
 check('the streak starts at 1', c.streak === 1);
+c = E.compute(prep({ [d1]: Object.assign({}, full, { commDone: true }) }), d1);
+check('the speaking block adds 20 xp', c.days[d1].xp === 10 * byDate[d1].cfa_hours + 30 * byDate[d1].readings.length + 30 + 20 + 35 + 50 + 20, c.days[d1].xp);
+check('the speaking block alone is not the floor', E.markOf(byDate[d1], { commDone: true }) === 'Missed');
 c = E.compute(prep({ [d1]: full }), d2);
 check('par counts up to yesterday at 80%', c.par === Math.round(byDate[d1].xp_available * 0.8), c.par);
 c = E.compute(prep({ [d1]: full }), d3);
@@ -53,21 +58,22 @@ const kept = days.filter(r => r.date <= '2027-01-16');
 kept.forEach(r => { all[r.date] = { cfaH: r.cfa_hours, qs: Math.max(15, r.questions), correct: Math.ceil(Math.max(15, r.questions) * 0.75), errLog: true, mlMin: Math.round(r.ml_hours * 60) || 10, mlItem: true, readings: r.readings.slice() }; });
 c = E.compute(prep(all), '2027-01-17');
 check('a month of kept days builds a streak', c.days['2027-01-16'].streak === kept.length, c.days['2027-01-16'].streak);
-check('shields are earned every 14 days and capped at 2', c.days['2027-01-16'].shields === 2, c.days['2027-01-16'].shields);
+const sh = Math.min(2, Math.floor(kept.length / 14));
+check('shields are earned every 14 days and capped at 2', sh >= 1 && c.days['2027-01-16'].shields === sh, c.days['2027-01-16'].shields);
 check('the multiplier reaches 1.2 from day 21', c.days['2027-01-16'].mult === 1.2, c.days['2027-01-16'].mult);
 c = E.compute(prep(all), '2027-01-18');
-check('a shield saves the streak on one missed day', c.days['2027-01-17'].shieldUsed && c.days['2027-01-17'].streak === kept.length && c.days['2027-01-17'].shields === 1);
+check('a shield saves the streak on one missed day', c.days['2027-01-17'].shieldUsed && c.days['2027-01-17'].streak === kept.length && c.days['2027-01-17'].shields === sh - 1);
 c = E.compute(prep(all), '2027-01-19');
 check('a second miss in a row costs 150 more and ends the streak', c.days['2027-01-18'].xp === -200 && c.streak === 0, c.days['2027-01-18'].xp);
 
 console.log('--- weekly boss');
 c = E.compute(prep(all), '2027-01-17');
 const sundays = Object.keys(c.bosses);
-check('a boss result on each Sunday passed', sundays.length >= 4, sundays.join(','));
+check('a boss result on each Sunday passed', sundays.length >= 3, sundays.join(','));
 check('a fully kept week clears the boss', sundays.slice(1).every(s => c.bosses[s].passes >= 4), sundays.map(s => c.bosses[s].passes).join(','));
 const pv = E.weekPreview(prep(all), '2027-01-14');
 check('the week preview finds the coming Sunday', pv && pv.date === '2027-01-17' && pv.checks.length === 5, pv && pv.date);
-c = E.compute(prep({}), '2027-01-01');
+c = E.compute(prep({}), '2027-01-04');
 const lost = Object.values(c.bosses);
 check('empty weeks lose the boss and flag a reflow', lost.length >= 2 && lost.every(b => b.xp === -200) && lost[1].flags.includes('reflow'));
 
@@ -80,7 +86,8 @@ check('the exam day counts when sat', E.markOf(byDate[ex], { sat: true }) === 'F
 
 console.log('--- ranks');
 check('rank at 0 is Candidate', E.rankFor(plan, 0).name === 'Candidate');
-check('rank at 37,500 is the top', E.rankFor(plan, 37500).name === plan.meta.ranks[plan.meta.ranks.length - 1].name && E.rankFor(plan, 37500).next === null);
+const topXp = plan.meta.ranks[plan.meta.ranks.length - 1].xp;
+check('rank at the Partner threshold is the top', E.rankFor(plan, topXp).name === 'Partner' && E.rankFor(plan, topXp).next === null, topXp);
 const mid = (plan.meta.ranks[1].xp + plan.meta.ranks[2].xp) / 2;
 check('rank progress is a percentage', E.rankFor(plan, mid).pct === 50, E.rankFor(plan, mid).pct);
 

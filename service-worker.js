@@ -1,4 +1,4 @@
-const CACHE_NAME = 'compound-v7-8';
+const CACHE_NAME = 'compound-v7-9';
 const SHELL = [
   './',
   './index.html',
