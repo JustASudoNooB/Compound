@@ -1617,7 +1617,7 @@
 <div class="wrap">
   <main class="sheet" id="viewRoot"><div class="empty">Loading your ledger…</div></main>
   <div class="footbar">
-    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.9 · 23 Dec</span></span>
+    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.10 · 27 Dec</span></span>
     <span>
       <button id="voiceBtn">voice settings</button>
       &nbsp;·&nbsp;
@@ -5022,7 +5022,7 @@
           into an on-device backup (IndexedDB), plus one copy a day.
        3. A key that cannot be read is set aside, never overwritten blindly.
        4. Reset and restore take a backup first, so both can be undone. */
-  var APP_VERSION = '7.9';
+  var APP_VERSION = '7.10';
   var DATA_VERSION = 2;          // bump only with a migration below
   var BK_DB = 'compound-backups', BK_STORE = 'snaps', BK_KEEP_DAILY = 14, BK_KEEP_OTHER = 12;
   var MIGRATIONS = {
@@ -6770,7 +6770,7 @@
   })();
   /* PREP-ENGINE END */
   var PREP_PLAN_URL = './plans/cfa-l1-may-2027.json';
-  var PREP_BUILTIN = { id:'cfa-l1-may-2027-fast', rev:3 };   // rev 2: Day 1 moved to 19 Dec. rev 3: restart on 23 Dec, daily speaking block
+  var PREP_BUILTIN = { id:'cfa-l1-may-2027-fast', rev:4 };   // rev 2: Day 1 moved to 19 Dec. rev 3: restart on 23 Dec, daily speaking block. rev 4: Python and R revision before 18 Jan
   var PREP_SHEET_NAME = 'Compound Prep Log';
   var prepMemo = { v:-1, today:null, out:null }, prepVer = 0;
   function prep(){
@@ -7065,7 +7065,7 @@
       if (!state.day.tasks.some(function(t){ return ids.indexOf(t.id) >= 0; })){ delete p.added[ds]; await savePrep(); }
     }
     ensurePrepTasks(); render();
-    toast('Prep plan updated: Day 1 is now ' + prettyDate(plan.days[0].date) + ', with a daily speaking block. Your log is kept.');
+    toast('Prep plan updated to revision ' + (plan.meta.revision || 1) + '. Your log is kept.');
     return true;
   }
   /* ---------------- Prep → Google Sheet (free Apps Script web app) ---------------- */
