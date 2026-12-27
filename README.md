@@ -18,6 +18,8 @@
   <img src="docs/screenshots/goals.jpg" width="200" alt="Goals: departures board with countdowns">
 </p>
 
+<p align="center">Why it is called Compound: <a href="https://justasudonoob.github.io/projects/#compound">365 dominoes, and what 1% a day adds up to</a></p>
+
 ## What it does
 
 | Tab | What you do there |

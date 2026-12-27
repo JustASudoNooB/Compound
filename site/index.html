@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compound Dominoes</title>
+<meta name="claude:search" content="Compound, a daily promises app that works offline, explained with dominoes. Push 365 dominoes that each grow 1% for a kept day, choose how many days to skip, play a day of tasks with points and combos, see six of the app's pages and try its twenty looks on this page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="run" role="img" aria-label="A run of 365 dominoes, one for each day of a year"></canvas>
+  <div class="top">
+    <div><h1>Compound</h1><p class="sub">A daily ledger of promises, and what they add up to</p></div>
+    <p class="in">A real domino is 4.8 cm tall. Stand up one for each day you keep your word, each 1% taller than the last, and number 365 is 1.81 m. The app does that sum with your days.</p>
+  </div>
+  <div class="read" id="read" aria-live="polite"></div>
+  <div class="ctl">
+    <button class="go" id="push">Push the first one</button>
+    <button class="snd" id="snd" aria-pressed="false">Sound</button>
+    <label class="rg">Days skipped in the year <b id="kv"></b><input type="range" id="k" min="0" max="182" step="1" value="0"></label>
+  </div>
+</header>
+
+<main>
+<section class="cost inv">
+  <div class="hd"><h2>What a skipped day costs</h2><p>In the app a kept day adds 1% to your balance and an empty day takes 1% away. It does not matter which days you miss, only how many. These are the last dominoes of six different years, drawn to one scale.</p></div>
+  <canvas id="six" role="img"></canvas>
+  <p class="line" id="sixt" aria-live="polite"></p>
+</section>
+
+<section class="day pan">
+  <div class="cols">
+    <div>
+      <h2>One day on the table</h2>
+      <p>Five promises for today. Press one when it is kept. A quick one pays 10 points, a standard one 20 and a big one 40. Keep several in a row and the combo pays extra.</p>
+      <div class="meter"><div><strong id="mx">0</strong>points</div><div><strong id="ml">1</strong>level</div><div><strong id="mb">−1.00%</strong>on your balance</div></div>
+      <p class="line" id="dt" aria-live="polite"></p>
+      <button class="again" id="new">Start the day again</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="pages">
+  <div class="hd"><h2>Six of its ten pages</h2><p>A phone screen has the shape of a domino. Press one to read what it does.</p></div>
+  <div class="row" id="row"></div>
+  <p class="line" id="pt" aria-live="polite"></p>
+</section>
+
+<section class="looks inv">
+  <div class="hd"><h2>Twenty looks</h2><p>The app can dress up, and a new look arrives every Monday. Press one and this page puts it on.</p></div>
+  <div class="set" id="set"></div>
+  <p class="line" id="lt" aria-live="polite"></p>
+</section>
+
+<section class="keep">
+  <h2>Promises the app keeps</h2>
+  <ul>
+    <li><b>It works with no signal.</b> The app and its voice coach sit on your phone, tablet or laptop.</li>
+    <li><b>There is no account.</b> Nothing leaves the device until you switch on sync, the AI planner or the sheet log. Sync goes to your own private GitHub repository.</li>
+    <li><b>An update never loses a day.</b> The tests open ledgers saved by versions 5 and 6.1 and fail if one value is missing.</li>
+    <li><b>It says why.</b> When the coach flags a task you are likely to miss, it gives the reason, and you can tell it to stop.</li>
+  </ul>
+  <div class="end"><a class="go" href="https://justasudonoob.github.io/Compound/" target="_blank" rel="noopener">Open the app</a><p>Free, and it installs from the browser on iPhone, iPad, Android, Windows and Mac.<br>Built by Akhand Raj for his own use. Version <span id="ver"></span>.</p></div>
+</section>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
