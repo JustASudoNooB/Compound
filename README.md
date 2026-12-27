@@ -112,3 +112,7 @@ Rules for changes that touch stored data:
 2. If stored data must change shape, raise `DATA_VERSION` and add a step to `MIGRATIONS` that keeps the old fields readable.
 3. Bump `APP_VERSION`, the footer label and `CACHE_NAME` in `service-worker.js` on every release.
 4. Add the old shape to `tests/upgrade.test.js` and run `npm test` before pushing.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). Data and fonts made by others keep their own terms.
