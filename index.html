@@ -1617,7 +1617,7 @@
 <div class="wrap">
   <main class="sheet" id="viewRoot"><div class="empty">Loading your ledger…</div></main>
   <div class="footbar">
-    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.10 · 27 Dec</span></span>
+    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v7.11 · 28 Dec</span></span>
     <span>
       <button id="voiceBtn">voice settings</button>
       &nbsp;·&nbsp;
@@ -5022,7 +5022,7 @@
           into an on-device backup (IndexedDB), plus one copy a day.
        3. A key that cannot be read is set aside, never overwritten blindly.
        4. Reset and restore take a backup first, so both can be undone. */
-  var APP_VERSION = '7.10';
+  var APP_VERSION = '7.11';
   var DATA_VERSION = 2;          // bump only with a migration below
   var BK_DB = 'compound-backups', BK_STORE = 'snaps', BK_KEEP_DAILY = 14, BK_KEEP_OTHER = 12;
   var MIGRATIONS = {
@@ -6770,7 +6770,7 @@
   })();
   /* PREP-ENGINE END */
   var PREP_PLAN_URL = './plans/cfa-l1-may-2027.json';
-  var PREP_BUILTIN = { id:'cfa-l1-may-2027-fast', rev:4 };   // rev 2: Day 1 moved to 19 Dec. rev 3: restart on 23 Dec, daily speaking block. rev 4: Python and R revision before 18 Jan
+  var PREP_BUILTIN = { id:'cfa-l1-may-2027-fast', rev:5 };   // rev 2: Day 1 moved to 19 Dec. rev 3: restart on 23 Dec, daily speaking block. rev 4: Python and R revision before 18 Jan. rev 5: restart on 28 Dec in Schweser order
   var PREP_SHEET_NAME = 'Compound Prep Log';
   var prepMemo = { v:-1, today:null, out:null }, prepVer = 0;
   function prep(){
@@ -6801,7 +6801,7 @@
       if (k === 'mock') return ['mock','Mock ' + v + (r.mock_target_pct ? ' · target ' + r.mock_target_pct + '%' : '')];
       if (k === 'exam') return ['exam','Exam day'];
       if (k === 'milestone'){
-        var names = { mixed_60_set:'Mixed 60-question set 65%+', cfa_160_hours:'160 CFA hours', cfa_140_hours:'140 CFA hours', ml_diagnostics:'ML diagnostics', pd_model_v1:'PD model v1', first_pass_done:'First pass done', var_backtest:'VaR backtest', nn_pd_comparison:'NN PD comparison', work_day_1:'Work starts' };
+        var names = { mixed_60_set:'Mixed 60-question set 65%+', cfa_160_hours:'160 CFA hours', cfa_140_hours:'140 CFA hours', cfa_120_hours:'120 CFA hours', ml_diagnostics:'ML diagnostics', pd_model_v1:'PD model v1', first_pass_done:'First pass done', var_backtest:'VaR backtest', nn_pd_comparison:'NN PD comparison', work_day_1:'Work starts' };
         return ['ms', names[v] || v.replace(/_/g, ' ')];
       }
       return ['ms', c];
@@ -6860,7 +6860,7 @@
     var p = prep();
     if (!prepOn()){
       return '<h2 class="section-title">Prep</h2><p class="section-sub">A day-by-day quest for CFA Level I and ML: today\'s targets, XP for the work you log, a streak the bad-day floor keeps alive, ranks, and a weekly boss on Sunday.</p>' +
-        '<div class="prep-card"><b>CFA Level I, May 2027 fast track</b><p class="hb-stat">23 Dec 2026 to 14 May 2027. First pass by 14 Mar, six mocks, an ML track for risk modelling and a daily speaking block. 44,058 XP on offer.</p>' +
+        '<div class="prep-card"><b>CFA Level I, May 2027 fast track</b><p class="hb-stat">28 Dec 2026 to 14 May 2027. First pass by 14 Mar, six mocks, an ML track for risk modelling and a daily speaking block. 42,394 XP on offer.</p>' +
         '<div class="row-btns" style="justify-content:flex-start;"><button class="btn" data-prep-load>Start this plan</button><button class="btn ghost small" data-prep-file>Import a plan file</button></div></div>' +
         '<input type="file" id="prepFile" accept="application/json,.json" style="display:none">';
     }
