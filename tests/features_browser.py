@@ -39,7 +39,7 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+        ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); ctx.add_init_script("(() => { const d = new Date(), p = n => String(n).padStart(2, '0'); try { localStorage.setItem('compound-dawn-seen', d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())); } catch (e) {} })()")   # the morning screen would cover the page
         pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
         pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)

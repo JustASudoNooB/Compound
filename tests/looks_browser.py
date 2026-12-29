@@ -19,7 +19,7 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True)
+        ctx = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True); ctx.add_init_script("(() => { const d = new Date(), p = n => String(n).padStart(2, '0'); try { localStorage.setItem('compound-dawn-seen', d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())); } catch (e) {} })()")   # the morning screen would cover the page
         pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
@@ -98,7 +98,7 @@ try:
         print('--- a different look per page')
         pg.evaluate("document.querySelector('#looksBtn').click()"); pg.wait_for_timeout(150)
         pg.click('[data-lk-mode="pages"]'); pg.wait_for_timeout(150)
-        check('page chooser appears', pg.locator('[data-page-sel]').count() == 10)
+        check('page chooser appears', pg.locator('[data-page-sel]').count() == 12)
         pg.click('[data-page-sel="calendar"]'); pg.wait_for_timeout(100); pg.click('[data-theme-pick="nifty"]'); pg.wait_for_timeout(150)
         pg.click('[data-page-sel="growth"]'); pg.wait_for_timeout(100); pg.click('[data-theme-pick="zen"]'); pg.wait_for_timeout(150)
         check('Today keeps the main look', pg.evaluate("document.documentElement.getAttribute('data-theme')") == 'terminal')

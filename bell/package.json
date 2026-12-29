@@ -1,0 +1,13 @@
+{
+  "name": "compound-bell",
+  "private": true,
+  "type": "module",
+  "description": "Compound's helper: rings your phone when the app is closed and lets Claude tick, add and log.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

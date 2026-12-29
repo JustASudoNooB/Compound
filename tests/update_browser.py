@@ -35,7 +35,7 @@ seed = {
     'compound:log:' + today[:4]: json.dumps([{'id': 'l1', 'dateFor': today, 'text': 'Logged before the update', 'createdAt': today + 'T08:00:00.000Z'}]),
     'compound:meta:goals': json.dumps({'longTerm': [{'id': 'g1', 'title': 'Clear CFA Level I', 'steps': []}], 'shortTerm': []}),
     'compound:meta:achievements': json.dumps({'close-1': today}),
-    'compound-theme': 'sakura', 'compound-looks-seen': '1'
+    'compound-theme': 'sakura', 'compound-looks-seen': '1', 'compound-dawn-seen': today
 }
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--directory', site], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)

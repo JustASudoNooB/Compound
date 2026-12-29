@@ -1,4 +1,4 @@
-const CACHE_NAME = 'compound-v7-11';
+const CACHE_NAME = 'compound-v8-1';
 const SHELL = [
   './',
   './index.html',
@@ -163,6 +163,8 @@ function rangeResponse(request, rangeHeader) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+  // other servers (sync, the helper, AI) must answer for themselves: a cached copy is always one step behind
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   var range = event.request.headers.get('range');
   if (range && /\.mp3$/.test(new URL(event.request.url).pathname)) {
     event.respondWith(rangeResponse(event.request, range));
@@ -198,4 +200,17 @@ self.addEventListener('fetch', function (event) {
       return cached || networkFetch;
     })
   );
+});
+
+// alerts from the owner's own helper (bell/), for when Compound is closed
+self.addEventListener('push', function (event) {
+  var m = {};
+  try { m = (event.data && event.data.json()) || {}; } catch (e) {}
+  event.waitUntil(self.registration.showNotification(m.title || 'Compound', { body: m.body || '', tag: m.tag || 'compound', renotify: true, icon: './icon-192.png', badge: './icon-192.png' }));
+});
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (open) {
+    return open.length ? open[0].focus() : self.clients.openWindow('./');
+  }));
 });

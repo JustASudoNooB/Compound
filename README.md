@@ -25,6 +25,8 @@
 | Tab | What you do there |
 |---|---|
 | **Today** | Write the day's tasks, tick them off for XP, close out the day. Give a task a start time and length to see your schedule, with a warning when the day is overbooked or blocks overlap. Rate mood and energy, run a focus timer on a task, add photos, apply a saved day template. |
+| **Plan** | Everything on one page, by day, week, month and year: study, daily habits, weekly and monthly items, things with a date, goals and what opens later. Tick from here, and look back at any past week or month. Overdue items stay on top until they are done. Paste a whole plan written by Claude, or add items yourself. |
+| **Story** | Each day becomes an episode. Plan it on the morning screen, tell what happened by voice or typing, and a chapter is written when you close the day. |
 | **Habits** | Daily habits as big tiles you tap, a month board like a habit spreadsheet (tap any square to fix a past day), and a card per habit with streak, best run, 30-day rate and a 28-day strip. Each tick is +5 xp, a perfect day +25, a week at 80% or better +100, and every 7 ticks levels a habit up. Streaks of 7, 21, 30, 66, 100 and 365 days get a celebration, and a streak of 3+ glows red after 6 PM if today is not ticked. Today shows a one-tap strip of the same habits. |
 | **Prep** | A day-by-day study quest loaded from a plan file (a CFA Level I, May 2027 fast track is built in under `plans/`). Each day shows the CFA and ML targets, the checkpoint (topic test, mock, milestone) and a bad-day floor. You log hours, questions, readings and ML time; XP comes from the work, Full or Floor keeps a streak (×1.1 at 7 days, ×1.2 at 21, ×1.3 at 50), every 14 kept days earns a shield that saves one missed day, and every Sunday a weekly boss checks five things. Ranks run from Candidate to Partner, and a chart races your XP against par (80% of the XP on offer). Today gets the day's CFA and ML items, reminders nudge at the plan time and at 23:30 if the floor is not kept, the next 14 days of study blocks can go to your calendar as an .ics file, and each day's log can go to a Google Sheet (below). Prep XP adds to your level. |
 | **Calendar** | Month view with recurring chores, where each day turns green (85%+), yellow (50 to 85%) or red (under 50%); ✎ marks logged days and ◉ days with photos. **Year** view of the last 12 months, a **Week** review (what slipped, stats, three priorities for next week), and a **Recap** of each month with its photos. Each chore shows its streak, best streak and a 20-week heatmap. |
@@ -58,6 +60,16 @@ All of this runs on your device, with no internet needed:
 
 Keys stay on your device and are never included in exports or backups. On Google's free tier, what you send may be used to improve Google's products, so keep private details out.
 
+## Claude ticks and adds by itself (optional, free)
+
+A small helper on your own free Cloudflare account connects Compound to Claude. After that, whatever you tell Claude in any chat lands in Compound: ticks, new objectives, study hours, notes about the day. The same helper rings your phone when Compound is closed.
+
+1. In Compound, open **Plan** and tap **Connect Claude**, then **Set it up on Cloudflare**. Sign in, keep every setting, press deploy.
+2. Open the address you get (it ends in `workers.dev`) and tap **Open Compound and connect**, or paste the address into Compound.
+3. Tap **Copy the address for Claude**. On [Claude's connectors page](https://claude.ai/customize/connectors), in a browser: Add, Add custom connector, paste it, choose No sign-in, and name it Compound. The first time Claude uses it, choose Allow always.
+
+Entries wait in the helper until Compound is open, then appear on their own. The code is in [`bell/`](bell/), with what it stores and how to remove it.
+
 ## Install
 
 **iPhone or iPad:** open the link in Safari, tap Share, then **Add to Home Screen**.
@@ -83,7 +95,7 @@ Compound can write each day's prep log to a sheet in your own Google Drive throu
 
 ## Updates and your data
 
-Your data lives only on your device, in the browser's storage for this site. Nothing is uploaded.
+Your data lives on your device, in the browser's storage for this site. Nothing is uploaded unless you turn on one of the optional parts: sync (your private GitHub repo), the prep sheet (your Google Drive), an AI key, or the helper (your Cloudflare account).
 
 - **Updating is automatic.** The app checks for a new version when it opens, whenever you come back to it, when the internet returns, and every 15 minutes. It updates itself when you are not typing, or shows an **Update now** button if you are. The footer shows the version. You never need to delete the app or clear website data to update.
 - **Updates never delete data.** Before the first launch of each new version, Compound saves a full copy of your ledger on the device. It also saves one copy a day. To see or restore them, open **backups** in the footer. A restore saves the current state first, so it can be undone, and so can **reset all**.
@@ -99,12 +111,13 @@ npm install
 npm test
 pip install playwright pillow && python -m playwright install chromium
 python tests/smoke_browser.py     # every tab and main action, phone size
+python tests/plan_browser.py      # the Plan page, Claude's entries, offline
 python tests/features_browser.py  # v7 features
 python tests/photos_browser.py    # photos and two-device photo sync
 python tests/habits_browser.py    # habits: ticking, xp, streaks, board, sync merge
 ```
 
-The tests run the app in jsdom. `tests/upgrade.test.js` loads ledgers saved by older versions (v5 and v6.1) into the current build and fails if any saved key or value is lost, if the pre-update backup is not an exact copy, or if a restore does not bring the data back. GitHub Actions runs these tests on every push.
+The tests run the app in jsdom. `tests/plan.test.js` and `tests/bell.test.js` cover the Plan page, the link to Claude and the helper, without needing Cloudflare. `tests/upgrade.test.js` loads ledgers saved by older versions (v5 and v6.1) into the current build and fails if any saved key or value is lost, if the pre-update backup is not an exact copy, or if a restore does not bring the data back. GitHub Actions runs these tests on every push.
 
 Rules for changes that touch stored data:
 
