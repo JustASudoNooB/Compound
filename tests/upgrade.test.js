@@ -96,7 +96,7 @@ const LOOSE = new Set(['compound:meta:app', 'compound:meta:brain']);
   check('every saved value is still present', changed.length === 0, changed.join(','));
   check('AI key untouched', after.compoundAI === seed.compoundAI);
   const ver = JSON.parse(after['compound:meta:version'] || 'null');
-  check('version stamp written', ver && ver.app === '8.1' && ver.data === 2, JSON.stringify(ver));
+  check('version stamp written', ver && ver.app === '8.1.1' && ver.data === 2, JSON.stringify(ver));
   let snaps = await snapshots(w);
   const up = snaps.find(s => /before update to v8\.1/.test(s.reason));
   const seedNs = Object.fromEntries(Object.entries(seed).filter(([k]) => k.startsWith('compound:')));

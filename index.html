@@ -1743,7 +1743,7 @@
 <div class="wrap">
   <main class="sheet" id="viewRoot"><div class="empty">Loading your ledger…</div></main>
   <div class="footbar">
-    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v8.1 · 29 Dec</span></span>
+    <span><span id="status"></span> <span style="font-family:var(--font-mono);">v8.1.1 · 30 Dec</span></span>
     <span>
       <button id="voiceBtn">voice settings</button>
       &nbsp;·&nbsp;
@@ -5173,7 +5173,7 @@
           into an on-device backup (IndexedDB), plus one copy a day.
        3. A key that cannot be read is set aside, never overwritten blindly.
        4. Reset and restore take a backup first, so both can be undone. */
-  var APP_VERSION = '8.1';
+  var APP_VERSION = '8.1.1';
   var DATA_VERSION = 2;          // bump only with a migration below
   var BK_DB = 'compound-backups', BK_STORE = 'snaps', BK_KEEP_DAILY = 14, BK_KEEP_OTHER = 12;
   var MIGRATIONS = {
@@ -9899,13 +9899,13 @@
     var on = function(id, f){ var b = document.getElementById(id); if (b) b.onclick = async function(){ b.disabled = true; try{ await f(); }catch(e){ toast(e && e.message || 'That did not work'); } if (document.body.contains(b)) b.disabled = false; }; };
     document.getElementById('modalBg').addEventListener('click', function(e){ if (e.target.id === 'modalBg') close(); });
     on('blClose', close);
-    on('blGo', async function(){ await bellConnect(document.getElementById('blUrl').value); openBell(); toast('Connected'); });
+    on('blGo', async function(){ await bellConnect(document.getElementById('blUrl').value); if (!state.storyEditing) render(); openBell(); toast('Connected'); });
     on('blOn', async function(){ await bellRing(true); openBell(); toast('This device will ring'); });
     on('blOff', async function(){ await bellRing(false); openBell(); });
     on('blTest', async function(){ var r = await bellApi('/api/test', {}), ok = (r.sent || []).filter(function(x){ return x.status >= 200 && x.status < 300; }).length; toast(ok ? 'Sent to ' + ok + ' device' + (ok === 1 ? '' : 's') : 'Nothing was delivered. Turn it off here and on again.'); });
     on('blMcp', async function(){ var ok = await copyText(c.url + '/mcp/' + c.mcp); toast(ok ? 'Copied. Paste it into Claude as a connector.' : 'Could not copy'); });
     on('blCopy', async function(){ toast(await copyText(bellLink()) ? 'Link copied' : 'Could not copy'); });
-    on('blOut', async function(){ if (c.push) await bellRing(false).catch(function(){}); bellSave(null); openBell(); });
+    on('blOut', async function(){ if (c.push) await bellRing(false).catch(function(){}); bellSave(null); if (!state.storyEditing) render(); openBell(); });
   }
   function bellFromHash(){
     if (!/^#bell=[\w-]+$/.test(location.hash || '')) return false;
